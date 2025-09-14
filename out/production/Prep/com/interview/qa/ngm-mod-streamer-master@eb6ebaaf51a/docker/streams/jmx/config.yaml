@@ -1,0 +1,65 @@
+---
+startDelaySeconds: 0      
+ssl: false
+lowercaseOutputName: true
+whitelistObjectNames:
+  - "io.confluent.ksql.metrics:*"
+  - "kafka.consumer:*"
+  - "kafka.producer:*"
+  - "kafka.streams:*"
+blacklistObjectNames:
+  - kafka.streams:type=kafka-metrics-count
+  - "kafka.admin.client:*"
+  - "kafka.consumer:type=*,id=*"
+  - "kafka.consumer:type=*,client-id=*"
+  - "kafka.consumer:type=*,client-id=*,node-id=*"
+  - "kafka.producer:type=*,id=*"
+  - "kafka.producer:type=*,client-id=*"
+  - "kafka.producer:type=*,client-id=*,node-id=*"
+  - "kafka.*:type=kafka-metrics-count,*"
+rules:
+  - pattern: "kafka\\.([^<]+)<type=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+)><>([^:]+):"
+    name: streamer_kafka_$1_$15
+    labels:
+      type: "$2"
+      $3: "$4"
+      $5: "$6"
+      $7: "$8"
+      $9: "$10"
+      $11: "$12"
+      $13: "$14"
+  - pattern: "kafka\\.([^<]+)<type=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+)><>([^:]+):"
+    name: streamer_kafka_$1_$13
+    labels:
+      type: "$2"
+      $3: "$4"
+      $5: "$6"
+      $7: "$8"
+      $9: "$10"
+      $11: "$12"
+  - pattern: "kafka\\.([^<]+)<type=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+)><>([^:]+):"
+    name: streamer_kafka_$1_$11
+    labels:
+      type: "$2"
+      $3: "$4"
+      $5: "$6"
+      $7: "$8"
+      $9: "$10"
+  - pattern: "kafka\\.([^<]+)<type=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+)><>([^:]+):"
+    name: streamer_kafka_$1_$9
+    labels:
+      type: "$2"
+      $3: "$4"
+      $5: "$6"
+      $7: "$8"
+  - pattern: "kafka\\.([^<]+)<type=([^,]+), ([^=]+)=([^,]+), ([^=]+)=([^,]+)><>([^:]+):"
+    name: streamer_kafka_$1_$7
+    labels:
+      type: "$2"
+      $3: "$4"
+      $5: "$6"
+  - pattern: "kafka\\.([^<]+)<type=([^,]+), ([^=]+)=([^,]+)><>([^:]+):"
+    name: streamer_kafka_$1_$5
+    labels:
+      type: "$2"
+      $3: "$4"

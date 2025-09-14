@@ -1,0 +1,63 @@
+{
+    "type": "record",
+    "name": "enrich_Ro",
+    "namespace": "com.example.cdr",
+    "fields": [
+    {
+        "name": "subscriber_id",
+        "type": "string"
+    },
+    {
+        "name": "session_id",
+        "type": "string"
+    },
+    {
+        "name": "msisdn",
+        "type": "string"
+    },
+    {
+        "name": "record_type",
+        "type": "string"
+    },
+    {
+        "name": "is_roaming",
+        "type": "string"
+    },
+    {
+        "name": "direction_type",
+        "type": "string"
+    },
+    {
+        "name": "other_party_address",
+        "type": "string"
+    },
+    {
+        "name": "roaming_country",
+        "type": "string"
+    },
+    {
+        "name": "operator",
+        "type": "string"
+    },
+    {
+        "name": "billing_acct_no",
+        "type": "string"
+    },
+    {
+        "name": "charge_type",
+        "type": "string"
+    },
+    {
+        "name": "cc_time",
+        "type": "long"
+    },
+    {
+        "name": "mcc_mnc",
+        "type": "string"
+    },
+    {
+        "name": "network",
+        "type": "string"
+    }
+    ]
+}

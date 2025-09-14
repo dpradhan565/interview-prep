@@ -1,0 +1,3 @@
+FROM dependencies.openet.com:5000/confluentinc/cp-zookeeper:5.5.0
+
+COPY certs/ /etc/zookeeper/secrets/

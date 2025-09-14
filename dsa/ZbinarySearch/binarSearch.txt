@@ -1,0 +1,18 @@
+1. Binary Search
+2.Binary Search on Reverse Sorted Array
+3.Order not known search
+4. First and Last Occurence of an Element
+5. Count of an element in a sorted array
+6. Number of times a sorted array is Rotated
+7. Find an element in a rotated sorted array
+8. Searching in a nearly sorted array
+9. Find floor of an element in a sorted array
+10. Find ceil of an element in a sorted array
+11. Find position of an element in infinite sorted array
+12. Index of first 1 in a Binary sorted array
+13. Minimum difference element in a sorted array
+14. Peak element
+15. Find maximum element in a bitonic array
+16. Search an element in a bitonic array
+17. Search in a row  wise column wise sorted array
+18. Allocate minimum number of pages

@@ -1,0 +1,79 @@
+{
+   "namespace":"com.avro.mapper",
+   "type":"record",
+   "name":"Test",
+   "fields":[
+       {
+            "name": "nestedOne",
+            "type": {
+                "type": "record",
+                "name": "nestedOne",
+                "fields": [
+                    {
+                        "name": "nestedTwo",
+                        "type": {
+                            "type": "record",
+                            "name": "nestedTwo",
+                            "fields": [
+                                {
+                                     "name":"startTimeStamp",
+                                     "type":"long"
+                                },
+                                {
+                                     "name":"endTimeStamp",
+                                     "type":"long"
+                                },
+                                {
+                                    "name": "nestedDateArray",
+                                    "type": {
+                                        "type": "array",
+                                        "items": "string"
+                                    }
+                                },
+                                {
+                                    "name": "nestedIntArray",
+                                    "type": {
+                                        "type": "array",
+                                        "items": "int"
+                                    }
+                                },
+                                {
+                                    "name": "nestedStringArray",
+                                    "type": {
+                                        "type": "array",
+                                        "items": "string"
+                                    }
+                                },
+                                {
+                                    "name": "nestedString",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "nestedMap",
+                                    "type": {
+                                        "type": "map",
+                                        "values": "string"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "purchaseItems",
+                        "type": {
+                            "type": "array",
+                            "items": "int"
+                        }
+                    },
+                    {
+                        "name": "phone",
+                        "type": {
+                            "type": "map",
+                            "values": "string"
+                        }
+                    }
+                ]
+            }
+       }
+   ]
+}

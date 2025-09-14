@@ -1,0 +1,64 @@
+ARG BASE=dependencies.openet.com:5000/openet-public/sba-base-container-jdk17-nashorn:4.9.0
+ARG SBA_BASE_IMAGE=artifactory.openet.com:5000/sba/sba-core:16.1.0
+ARG ROCKSDB=artifactory.openet.com:5000/odf/rocksdbjni-container:2.3.11
+
+# STAGE 1 - Builder
+FROM $SBA_BASE_IMAGE AS builder
+FROM $ROCKSDB AS rocksdb
+
+### STAGE 2 - Main container
+FROM $BASE
+
+ARG USER=openet
+ARG SBA_DIR=/opt/deploy/SBA
+ARG BASEDIR=/opt/deploy
+
+WORKDIR $SBA_DIR
+COPY --from=builder $BASEDIR $BASEDIR
+ADD --chown=$USER:$USER https://artifactory.openet.com/artifactory/repo1-cache/org/rocksdb/rocksdbjni/6.29.4.1/rocksdbjni-6.29.4.1-linux64-musl.jar /tmp
+
+USER root
+RUN apk add libstdc++ \
+            perf \
+            git \
+            make \
+            cmake \
+            build-base
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk/
+RUN cd /tmp && \
+    git clone https://github.com/jvm-profiling-tools/perf-map-agent.git && \
+    cd perf-map-agent && \
+    cmake . && \
+    make
+USER $USER
+
+RUN cd lib/; jar xvf /tmp/rocksdbjni-6.29.4.1-linux64-musl.jar librocksdbjni-linux64-musl.so
+RUN echo "-Djava.library.path=$LD_LIBRARY_PATH:/opt/deploy/SBA/lib" > config/java-options/rocksdb-options
+
+ARG VERSION
+RUN ln -sf /usr/lib/jvm/default-jvm/external-lib/nashorn/*.jar /opt/deploy/SBA/lib/
+ADD --chown=$USER:$USER package/streamer-package-*-bundles.tar.gz /
+ADD --chown=$USER:$USER package/streamer-package-*-config.tar.gz  /
+
+COPY --chown=$USER:$USER etc-files/*.yaml   config/deployment-config/
+COPY --chown=$USER:$USER logback.xml        config/logging/logback.xml
+
+COPY --chown=$USER:$USER home-files/        /home/$USER/
+COPY --chown=$USER:$USER streamer-custom/   /home/$USER/streamer-custom
+
+ADD --chown=$USER:$USER https://artifactory.openet.com:443/artifactory/repo1-cache/io/prometheus/jmx/jmx_prometheus_javaagent/1.0.1/jmx_prometheus_javaagent-1.0.1.jar /opt/
+ADD --chown=$USER:$USER jmx/jmx-exporter     config/java-options
+ADD --chown=$USER:$USER jmx/config.yaml      /opt/deploy/SBA/
+
+#ENV EXTRA_JAVA_OPTS="-Xlog:library=info -verbose:class"
+#ENV EXTRA_JAVA_OPTS="-Xlog:class+init"
+#ENV EXTRA_JAVA_OPTS="-Xlog:class+resolve=debug -Xlog:class+load=info"
+
+USER root
+RUN mkdir /var/log/odf
+RUN chmod 777 /var/log/odf
+RUN chown -R $USER:$USER /opt/deploy
+RUN chmod -R 777 /opt/deploy
+
+USER root
+ENTRYPOINT [ "/bin/bash", "-x", "-c", "bin/StartService.sh" ]

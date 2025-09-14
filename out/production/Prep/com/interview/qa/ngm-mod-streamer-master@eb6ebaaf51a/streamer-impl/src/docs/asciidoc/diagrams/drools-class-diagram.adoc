@@ -1,0 +1,80 @@
+:imagesdir: images
+
+[plantuml, target=drools-class-diagram]
+....
+class StatelessKieSessionFactory {
+    - baseName: String
+    - sessionName: String
+    - pkgName: String
+    - pkgPath: String
+    - ruleFilename: String
+    - rulePath: String
+    - kServices: KieServices
+    - releaseId: ReleaseId
+    - pkg: PackageDescr
+    - drlDumper: drlDumper
+    - slkSession: StatelessKieSession
+    + StatelessKieSessionFactory(List<DroolsRule>)
+    + getPkgCode(): String
+    + getSession(): StatelessKieSession
+}
+interface DroolRule {
+    ~ getRuleDesc(int salience): RuleDesc
+}
+class RuleMapper {
+    + {static} mapFromRules(List<ConfigRule>): List<DroolsRule>
+}
+class ConfigRule {
+    - label: String
+    - fields: String
+    - required: String
+    - regexp: String
+    - values: String
+    - category: String
+    - action: String
+}
+abstract class StreamerRule {
+    - label: String
+    - category: String
+    - actionDrop: boolean
+    + {abstract} setCategory(String)
+    + {abstract} setActionDrop(boolean)
+    + isActionDrop(): boolean
+}
+class RequiredRule {
+    - required: List<String>
+}
+class RegexRule {
+    - fields: List<String>
+    - regexp: String
+}
+class ValueRule {
+    - fields: List<String>
+    - values: List<String>
+}
+class ValidationPredicate {
+    - predicate: String
+}
+class RecordFact {
+    - key: Object
+    - value: Object
+    - headers: Headers
+    + getField(String): String
+    + getFields(): List<String>
+    + getHeaders(): Headers
+    + putRule(String, boolean): void
+    + getRule(String): boolean
+    + addCategory(String): void
+    + getCategories(): List<String>
+    + isDrop(): boolean
+}
+
+StatelessKieSessionFactory ..> DroolRule
+RuleMapper ..> DroolRule
+RuleMapper ..> ConfigRule
+StreamerRule ..|> DroolRule
+RequiredRule --|> StreamerRule
+RegexRule --|> StreamerRule
+ValueRule --|> StreamerRule
+ValidationPredicate --|> StreamerRule
+....

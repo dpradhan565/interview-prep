@@ -1,0 +1,37 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"enrich",
+  "fields":[
+    {
+      "name":"subscriberId",
+      "type":"long"
+    },
+    {
+      "name":"offerId",
+      "type":"long"
+    },
+    {
+      "name":"is_roaming",
+      "type":"string"
+    },
+    {
+      "name":"eventTime",
+      "type":"long"
+    },
+    {
+      "name":"offerName",
+      "type":"string"
+    },
+     {
+       "name":"renewalDate",
+       "type":"string"
+     },
+      {
+        "name":"postcode",
+        "type":"long"
+      }
+  ]
+}
+
+

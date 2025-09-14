@@ -1,0 +1,220 @@
+
+1.what will happen if we remove static from main method?
+=>if we define main() method as non-static method, JVM would not be able to call it and throws  error:
+
+
+Java 8 Programming Questions:
+1. Java Program to count the occurence of each character in a string.
+Ex: java
+
+String input = "java"
+Map<String, List<String>> map = Arrays.stream(input.split("")).collect(Collectors.groupingBy(s -> s));
+{a=[a,a], j=[j],v=[v]}
+
+Map<String, Long> collect =  Arrays.stream(input.split("")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
+
+{a=2, j=1,v=1}
+2. Java program to find all duplicate element from a given string
+
+List<String> duplicateElements = Arrays.stream(input.split("")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting())).entrySet().stream().filter(x -> x.getValue()>1).map(Map.Entry:: getKey).collect(Collectors.toList());
+
+List<String> uniqueElements = Arrays.stream(input.split("")).collect(Collectors.groupingBy(Function.identity(),Collectors.counting())).entrySet().stream().filter(x -> x.getValue()==1).map(Map.Entry::getKey).collect(Collectors.toList());
+
+3. Java Program to find first non-repeat element from a given string.
+
+String firstNonRepeatElement = Arrays.stream(input.split("")).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting())).entrySet().stream().filter(x -> x.getValue()==1).findFirst().get().getKey();
+
+
+4. Java program to find second highest number from given array.
+
+int[] numbers = {5,9,11,2,8,21,1}
+Integer secondHighestNumber = Arrays.stream(numbers).boxed().sorted(Comparator.reverseOrder()).skip(1).findFirst().get();
+
+5. Java program to find longest string from given array.
+String[] strArray = {"java", "techie","springboot","microservices"};
+
+Arrays.stream(strArray).reduce((word1,word2) -> word1.length() > word2.length() ? word1: word2).get();
+
+
+6. Java program to find all elements from array which starts with 1.
+int[] numbers = {5,9,11,2,8,21,1}
+
+Arrays.stream(numbers).boxed().map()s->s+"").filter(s->s.startsWith("1")).collect(Collectrs.toList())
+
+7. String.join example
+List<String> nos = Arrays.asList("1","2","3","4");
+String results = String.join("-",nos);
+
+8. Skip and limit method use case based example
+IntStream.rangeClosed(1,10).skip(1).limit(8).forEach(System.out::println)
+
+9.Sort a list and map
+
+10. map(): one to one and flatMap(): one to many
+->Java 8 stream API provides map() and flatMap() method. Both these methods are intermediate methods and return another stream as part of the output.
+-> map() method used for transformation
+-> flatMap() used for transformation & flattering
+-> flatMap() -> map() + flattering
+
+=> map() method -> Data Transformation
+->map() takes Stream<T> as input and return Stream<R>
+->Stream<R> map(Stream<T> input){}
+-> It's mapper function produces single value for each input value, hence it is also called One-To-One mapping.
+
+List<String> emails = customers.stream().map(customer -> customer.getEmail()).collect(Collectors.toList());
+
+=> flatMap() method -> map() + Flattering
+-> flatMap() takes Stream<Stream<T>> as input and return Stream<R>
+->Stream<R> map(Stream<Stream<T input){}
+-> It's mapper function produces multiple value for each input value,hence it is also called One-To-Many mapping.
+
+List<String> phoneNumbers = customers.stream().flatMap(customer -> customer.getPhoneNumbers().stream()).collect(Collectors.toList());
+
+==>Data Transformation: Transform data from lowercase to uppercase
+Stream.of("a","b","c","d") => [A,B,C,D]
+
+==>Data Flattering: Convert stream of stream into single stream
+[[1,2],[3,4],[5,6],[7,8]]  => [1,2,3,4,5,6,7,8]
+
+
+
+Java 8 Functional Interfaces:
+Function:
+	accept(T t)
+	forEach(Function)
+Predicate:
+	boolean test(T t)
+	filter(Predicate)
+Supplier:
+	T get()
+	findAny().orElseGet(Supplier)
+	
+	
+Comparator is a Functional Interface which has public int compare(T a, T b) abstract method. It also has comparing() default method.
+	
+==> Sort employees based on salary:
+employees.stream().sorted((o1,o2) -> (int) (o1.getSalary() - o2.getSalary())).forEach(System.out::println);
+
+employees.stream().sorted(Comparator.comparing(Employee::getSalary())).forEach(System.out::println);
+
+
+
+
+1)Features of java 8:
+1. Functional Interface(include default and static method)
+2. Lambda Expression
+3. Stream
+4. Method Reference
+5. Optional
+
+
+1.Interface in Java8:
+Note: Any method that is defined in the Object class cannot be defined in the Interface. It will give error.
+We should not modify interfaces once they are published
+1.. Default methods: We can define methods inside interface 
+default void show(){
+
+}
+2.. Static methods
+static void show(){
+	sop("hi");
+}
+main(){
+	I.show();
+}
+
+2. Stream API: Streams once used cannot be reused.
+
+Intermediate: filter(), map() , we can put any number of Intermediate functions
+Terminate: findFirst(), forEach()
+
+
+==>Use case map() and reduce() method:
+
+List<Integer> values = Arrays.asList(1,2,3,4,5,6);
+Function<Integer, Integer> f= new Function<Integer, Integer>(){
+	public Integer apply(Integer i){
+		return i*2;
+	}
+};
+//reduce() requires object of BinaryOperator
+BinaryOperator<Integer> b = new BinaryOperator<Integer>(){
+	public Integer apply(Integer i, Integer j){
+		return i+j;
+	}
+};
+Stream<Integer> s = values.stream();
+//map() takes object of function interface
+Stream<Integer> s1 = s.map(f);
+Integer result =  (Integer)s1.reduce(0,b);
+System.out.println(result);
+
+==>Optimizing the code:
+Integer result = values.stream().map(i -> i*2).reduce(0,(c,e) -> c+e);
+//or
+Integer result = values.stream().map(i -> i*2).reduce(0,Integer::sum);
+
+==>Use case filter() and reduce() method:
+
+//filter() takes Predicate:
+	public boolean test(Integer i);
+	
+Integer result = values.stream().filter(i -> i%2==0).reduce(0,(c,e) -> c+e);
+
+//Multiple intermediate methods
+Integer result = values.stream().filter(i -> i%2==0).map(i -> i*2).findFirst().orElse(0);
+
+
+List<Integer> values = Arrays.asList(1,2,3,4,5,6);
+//Print using for loop
+for(int i=0;i<6;i++){
+	System.out.println(values.get(i));
+}
+//Print using Iterator
+Iterator<Integer> i = values.iterator();
+while(i.hasNext()){
+	sop(i.next);
+}
+// enhanced for loop
+for(int i: values){
+	sop(i);
+}
+ All these loops are external iteration, they fetch values outside.
+
+Internal Iteration: using forEach method:
+import java.util.function package 
+forEach(Consumer) method takes Consumer Interface, Consumer is a Functional Interface having method void accept(T t);
+Anonymous class:
+Consumer<Integer> consumer = new Consumer<Integer> (){
+	public void accept(Integer i){
+		System.out.println(i);
+	}
+};
+3. Lambda Expression: Lambda Expression only works with functional interfaces.
+Consumer<Integer> consumer = (Integer i) -> System.out.println(i);
+Consumer<Integer> consumer =  i -> System.out.println(i);
+
+values.forEach(consumer);
+--> If we have interface with only one method, then instead of creating the object we can directly use a lambda expression.
+values.forEach(i -> System.out.println(i));
+
+4. Method Reference: Passing method as a parameter, Call by method
+
+values.forEach(system.out::println)
+
+import java.util.Arrays;
+import java.util.List;
+
+public class MethodRef{
+List<Integer> values = Arrays.asList(1,2,3,4,5,6);
+
+public static void doubleIt(int i){
+	System.out.println(i*2);
+	}
+	//values.forEach(i -> doubleIt(i));
+	values.forEach(MethodRef::doubleIt);
+
+}
+
+2)What is functional interface?
+=> An interface that contains only one abstract method is known a functional interface. It can have any number

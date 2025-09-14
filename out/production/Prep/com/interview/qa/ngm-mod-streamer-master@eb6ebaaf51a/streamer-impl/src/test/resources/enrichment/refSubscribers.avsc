@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "EnrichmentRefSubscribers",
+  "namespace": "com.openet.odf",
+  "fields": [
+    {
+      "name": "subscriberId",
+      "type": "long"
+    },
+    {
+      "name": "postcode",
+      "type": "long"
+    },
+    {
+      "name": "contract",
+      "type": "string"
+    },
+    {
+      "name": "eventTime",
+      "type": "long"
+    }
+  ]
+}

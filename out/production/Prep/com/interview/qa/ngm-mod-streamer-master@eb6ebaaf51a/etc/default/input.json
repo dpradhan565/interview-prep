@@ -1,0 +1,27 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "f1": {
+            "type": "string"
+        },
+        "f2": {
+            "type": "string"
+        },
+        "v1": {
+            "type": "integer"
+        },
+        "v2": {
+            "type": "integer"
+        },
+        "r1": {
+            "type": "integer"
+        },
+        "s1": {
+            "type": "integer"
+        },
+        "t1": {
+            "type": "integer"
+        }
+    }
+}

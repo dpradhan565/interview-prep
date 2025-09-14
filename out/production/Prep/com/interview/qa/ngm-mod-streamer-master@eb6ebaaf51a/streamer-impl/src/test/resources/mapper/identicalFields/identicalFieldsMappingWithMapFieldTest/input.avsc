@@ -1,0 +1,33 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "User",
+  "fields": [
+    {
+      "name": "first",
+      "type": "string"
+    },
+    {
+      "name": "last",
+      "type": "string"
+    },
+    {
+      "name": "age",
+      "type": "int"
+    },
+    {
+      "name": "email",
+      "type": "string"
+    },
+    {
+      "name": "_metric",
+      "type":[
+          "null",
+          {
+            "type":"map",
+            "values":"string"
+          }],
+          "doc":""
+    }
+  ]
+}

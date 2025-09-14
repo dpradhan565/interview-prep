@@ -1,0 +1,10 @@
+*.csr
+*.crt
+*.pem
+*.key
+*.req
+*.srl
+*.jks
+*_creds
+*.conf
+*/conf/*

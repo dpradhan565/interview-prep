@@ -1,0 +1,35 @@
+Binary Search on Answer
+
+Whenever we are able to identify that the answer of the problem lies in between a range L to R and there is a MonotonicBehaviour of answer in range L to R  then we can think to apply binary search on answer.
+
+Steps to Solve the problem:
+
+Finding value of L [ lower limit of search space ] and R [ upper limit of search space]
+While L<= R, do the following:
+	Find mid value and check its validity for the equation
+	If mid*mid < X:
+	Store the value of mid as our valid answer
+	And reduce search space by updating L = mid+1
+	Else, reduce search space by moving R = mid - 1
+At the end return the valid answer.
+
+In most of the questions where question asks about Find maximum value of something in minimum X operations or Minimum value of something by maximizing some other parameter more often these questions are Binary Search on Answer.
+
+Binary Search loop:
+while L <= R:
+    mid = (L + R) // 2
+    if isValid(mid):
+        answer = mid  # or update answer depending on max/min requirement
+        L = mid + 1   # if searching for max valid value
+        # R = mid - 1 # if searching for min valid value
+    else:
+        R = mid - 1   # or L = mid + 1 depending on the problem
+		
+		
+    public boolean isValid(int[] piles, int k, int h) {
+        int hoursNeeded = 0;
+        for (int pile : piles) {
+            hoursNeeded += (pile + k - 1) / k; // ceil(pile / k)
+        }
+        return hoursNeeded <= h;
+    }

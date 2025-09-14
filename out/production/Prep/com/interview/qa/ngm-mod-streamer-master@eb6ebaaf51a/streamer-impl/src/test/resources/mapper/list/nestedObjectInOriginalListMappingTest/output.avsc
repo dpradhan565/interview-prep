@@ -1,0 +1,75 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "OutputUser",
+  "fields": [
+    {
+      "name": "firstName",
+      "type": "string"
+    },
+    {
+      "name": "lastName",
+      "type": "string"
+    },
+    {
+      "name": "age",
+      "type": "int"
+    },
+    {
+      "name": "sMSChargingInformation",
+      "default": null,
+      "type": [
+        "null",
+        {
+          "fields": [
+            {
+              "default": null,
+              "name": "recipientInfo",
+              "type": [
+                "null",
+                {
+                  "items": [
+                    "null",
+                    {
+                      "fields": [
+                        {
+                          "default": null,
+                          "name": "recipientGPSI",
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        {
+                          "default": null,
+                          "name": "phoneNumber",
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        {
+                          "default": null,
+                          "name": "address",
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        }
+                      ],
+                      "name": "ConnectDefault17",
+                      "type": "record"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ]
+            }
+          ],
+          "name": "ConnectDefault2",
+          "type": "record"
+        }
+      ]
+    }
+  ]
+}

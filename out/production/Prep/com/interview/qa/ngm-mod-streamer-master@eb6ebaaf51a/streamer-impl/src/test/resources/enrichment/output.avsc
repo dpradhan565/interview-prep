@@ -1,0 +1,23 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"enrichment",
+  "fields":[
+    {
+      "name":"subscriberId",
+      "type":["null","int"]
+    },
+    {
+      "name":"offerId",
+      "type":["null","int"]
+    },
+    {
+      "name":"status",
+      "type":["null","string"]
+    },
+    {
+      "name":"entitlement",
+      "type":["null","int"]
+    }
+  ]
+}

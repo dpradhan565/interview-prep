@@ -1,0 +1,38 @@
+{
+    "namespace": "com.avro.mapper",
+    "type": "record",
+    "name": "Record",
+    "fields": [
+        {
+            "name": "field1",
+            "type": "string"
+        },
+        {
+            "name": "field2",
+            "type": "string"
+        },
+        {
+            "name": "field3",
+            "type": {
+                "type": "array",
+                "items": {
+                    "type": "record",
+                    "name": "inner",
+                    "fields": [
+                        {
+                            "name": "data",
+                            "type": {
+                                "type": "array",
+                                "items": "string"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "date",
+            "type": "string"
+        }
+    ]
+}

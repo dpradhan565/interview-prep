@@ -1,0 +1,27 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "OutputUser",
+  "fields": [
+    {
+      "name": "valueHex",
+      "type": "string"
+    },
+    {
+      "name": "valueHexOne",
+      "type": "string"
+    },
+    {
+      "name": "valueHexTwo",
+      "type": "string"
+    },
+    {
+      "name": "valueHexThree",
+      "type": "int"
+    },
+    {
+      "name": "valueHexFour",
+      "type": "long"
+    }
+  ]
+}

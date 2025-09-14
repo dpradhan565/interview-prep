@@ -1,0 +1,15 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"enum_reference",
+  "fields":[
+    {
+      "name":"enum1Text",
+      "type":"string"
+    },
+    {
+      "name":"enumLiteralValue",
+      "type":"int"
+    }
+  ]
+}

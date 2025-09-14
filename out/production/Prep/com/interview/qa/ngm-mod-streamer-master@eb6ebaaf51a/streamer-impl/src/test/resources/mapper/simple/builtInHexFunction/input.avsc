@@ -1,0 +1,35 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "User",
+  "fields": [
+    {
+      "name": "valueString",
+      "type": "string"
+    },
+    {
+      "name": "anotherString",
+      "type": "string"
+    },
+    {
+      "name": "valueInt",
+      "type": "int"
+    },
+    {
+      "name": "valueLong",
+      "type": "long"
+    },
+    {
+      "name": "valueFloat",
+      "type": "float"
+    },
+    {
+      "name": "valueDouble",
+      "type": "double"
+    },
+    {
+      "name": "valueBoolean",
+      "type": "boolean"
+    }
+  ]
+}

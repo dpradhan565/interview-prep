@@ -1,0 +1,246 @@
+String s1 = "hello";
+String s2 = "hello";
+String s3 = new String("hello");
+
+System.out.println(s1 == s2);   // true
+System.out.println(s1 == s3);   // false
+System.out.println(s1.equals(s3)); // true
+
+
+String s1 = new String("hello");
+String s2 = s1.intern();
+
+System.out.println(s1 == s2); // false
+System.out.println(s1.equals(s2)); // true
+ 
+ 
+
+final String part1 = "Hello"; 
+final String part2 = "World"; 
+String a = part1 + part2;  // a is created at compile time
+String b = "HelloWorld";
+System.out.println(a == b); // true
+System.out.println(a.equals(b)); // true
+
+final String part1 = "Hello"; 
+ String part2 = "World"; 
+String a = part1 + part2; 
+String b = "HelloWorld";
+System.out.println(a == b); // false, because part2 is not final, so a is created at runtime, and new string object is created in heap memory
+System.out.println(a.equals(b)); // true
+
+
+String s1 = "hello"; 
+s1.concat(" world"); 
+String s2 = "hello world"; 
+System.out.println(s1); // hello
+System.out.println(s1==s2); // false
+System.out.println(s1.equals(s2)); // false
+
+rownum
+Differentiate rows, if there is no primary key, and all record values are same
+// we can use rownum, but it is not reliable, because it is assigned before order by
+// so we can use row_number() over (order by some_column) as rn
+
+Input: array = ["cool", "pool", "poll", "fool"], pattern = "p??l"
+Output: ["pool", "poll"]
+
+public List<String> checkPattern(String[] arrayString, String pattern) {
+    List<String> result = new ArrayList<>();
+
+    for (String s : arrayString) {
+        if (s.length() == pattern.length()) {
+            boolean match = true;
+            for (int i = 0; i < s.length(); i++) {
+                char pc = pattern.charAt(i);
+                if (pc != '?' && s.charAt(i) != pc) {
+                    match = false;
+                    break;
+                }
+            }
+            if (match) {
+                result.add(s);
+            }
+        }
+    }
+
+    return result;
+}
+
+
+Internal Implementation of hashmap, changes after java8 ,why tree
+## 🔍 Internal Implementation of `HashMap` (Pre-Java 8)
+
+A `HashMap` stores key-value pairs using an **array of buckets**. Each bucket is a **linked list** of entries that share the same hash code (i.e., hash collisions).
+
+### Structure:
+- **Array of Nodes**: Each node contains `key`, `value`, `hash`, and `next`.
+- **Collision Handling**: If multiple keys hash to the same bucket, they are stored in a **linked list**.
+
+### Problem:
+- In case of many collisions, the linked list can become long.
+- Lookup time degrades from **O(1)** to **O(n)** in worst-case scenarios.
+
+---
+
+## 🚀 Changes in Java 8: Introduction of **Tree Nodes**
+
+To improve performance in high-collision scenarios, Java 8 introduced **tree-based buckets**.
+
+### ✅ Key Changes:
+- If a bucket contains **more than 8 entries**, and the keys are **Comparable**, the linked list is converted into a **balanced binary search tree** (specifically a **red-black tree**).
+- This improves lookup time from **O(n)** to **O(log n)**.
+
+### Conditions for Treeification:
+- Bucket size > 8 (`TREEIFY_THRESHOLD`)
+- HashMap size > 64 (`MIN_TREEIFY_CAPACITY`)
+- Keys must implement `Comparable`
+
+### Structure:
+- Buckets can now be either:
+  - **LinkedListNode**
+  - **TreeNode** (Red-Black Tree)
+
+---
+
+## 🌳 Why Use Trees?
+
+### Benefits:
+- **Faster lookup** in high-collision buckets.
+- **Balanced structure** ensures consistent performance.
+- Avoids performance degradation due to poor hash functions or malicious inputs.
+
+---
+
+## 🧠 Summary Table
+
+| Version | Bucket Type     | Collision Handling | Lookup Time |
+|---------|------------------|--------------------|-------------|
+| < Java 8| Linked List      | Linear search      | O(n)        |
+| Java 8+ | Linked List / Tree | Tree search (if needed) | O(log n)    |
+
+
+SOLID Principles :set of five design guidelines in object-oriented programming that help developers create software 
+that is easy to maintain, extend, and scale.
+## 🧠 SOLID Principles Breakdown
+
+### 1. **S — Single Responsibility Principle (SRP)**
+> A class should have **only one reason to change**.
+
+- Each class should do **one thing** and do it well.
+- Helps in better organization and easier testing.
+
+✅ **Example**:
+```java
+class InvoicePrinter {
+    public void print(Invoice invoice) { ... }
+}
+
+class InvoiceSaver {
+    public void save(Invoice invoice) { ... }
+}
+```
+
+---
+
+### 2. **O — Open/Closed Principle (OCP)**
+> Software entities should be **open for extension**, but **closed for modification**.
+
+- You should be able to add new functionality without changing existing code.
+
+✅ **Example**:
+```java
+abstract class Shape {
+    abstract double area();
+}
+
+class Circle extends Shape { ... }
+class Square extends Shape { ... }
+```
+
+---
+
+### 3. **L — Liskov Substitution Principle (LSP)**
+> Subtypes must be **substitutable** for their base types.
+
+- Derived classes should extend the base class **without altering its behavior**.
+
+✅ **Example**:
+```java
+class Bird {
+    void fly() { ... }
+}
+
+class Ostrich extends Bird {
+    // Violates LSP if fly() is not applicable
+}
+```
+
+---
+
+### 4. **I — Interface Segregation Principle (ISP)**
+> Clients should not be forced to depend on **interfaces they do not use**.
+
+- Split large interfaces into smaller, more specific ones.
+
+✅ **Example**:
+```java
+interface Printer {
+    void print();
+}
+
+interface Scanner {
+    void scan();
+}
+```
+
+---
+
+### 5. **D — Dependency Inversion Principle (DIP)**
+> High-level modules should not depend on low-level modules. Both should depend on **abstractions**.
+
+- Use interfaces or abstract classes to decouple components.
+
+✅ **Example**:
+
+interface Database {
+    void save(String data);
+}
+
+class MySQLDatabase implements Database {
+    public void save(String data) {
+        // Save to MySQL
+    }
+}
+
+class App {
+    private Database db;
+
+    public App(Database db) {
+        this.db = db;
+    }
+
+    void run() {
+        db.save("data");
+    }
+}
+
+
+Design pattern in project
+RestTemplate
+Scale from 0 to million
+Asynchronous communication apart from Kafka
+execute and submit
+401 and 403
+
+
+
+
+
+
+
+
+
+
+
+

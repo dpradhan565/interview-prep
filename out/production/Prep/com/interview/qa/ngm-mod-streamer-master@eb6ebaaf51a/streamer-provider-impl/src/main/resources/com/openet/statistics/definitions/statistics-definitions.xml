@@ -1,0 +1,9 @@
+<Statistics>
+    <Statistic name="StreamerComponent_NumberOfRecordsProcessed">
+        <type value="Periodic Count"/>
+        <enabled value="true"/>
+        <collectionPeriod value="60"/>
+        <publishable value="true"/>
+        <description value="My first statistic"/>
+    </Statistic>
+</Statistics>

@@ -1,0 +1,23 @@
+{
+    "namespace": "com.amdocs.andf",
+    "type": "record",
+    "name": "CDR",
+    "fields": [
+        {
+            "name": "subscriber_id",
+            "type": "string"
+        },
+        {
+            "name": "used",
+            "type": "int"
+        },
+        {
+            "name": "cycle_day",
+            "type": "int"
+        },
+        {
+            "name": "datetime",
+            "type": "string"
+        }
+    ]
+}

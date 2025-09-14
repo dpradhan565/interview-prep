@@ -1,0 +1,29 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "User",
+  "fields": [
+    {
+      "name": "firstName",
+      "type": "string"
+    },
+    {
+      "name": "lastName",
+      "type": "string"
+    },
+    {
+      "name": "age",
+      "type": "int"
+    },
+    {
+      "name": "contacts",
+      "type":[
+          "null",
+          {
+            "type":"map",
+            "values":"string"
+          }],
+          "doc":""
+    }
+  ]
+}

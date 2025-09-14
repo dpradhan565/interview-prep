@@ -1,0 +1,51 @@
+{
+    "type": "record",
+    "name": "com.example.cdr.Ro",
+    "namespace": "com.example.cdr",
+    "fields": [
+        {
+            "name": "subscriber_id",
+            "type": "string"
+        },
+        {
+            "name": "mcc",
+            "type": "string"
+        },
+        {
+            "name": "mcc_int",
+            "type": "int"
+        },
+        {
+            "name": "mnc",
+            "type": "string"
+        },
+        {
+            "name": "mnc_int",
+            "type": "int"
+        },
+        {
+            "name": "iso",
+            "type": "string"
+        },
+        {
+            "name": "country",
+            "type": "string"
+        },
+        {
+            "name": "country_code",
+            "type": "int"
+        },
+        {
+            "name": "network",
+            "type": "string"
+        },
+        {
+            "name": "mcc_mnc_start",
+            "type": "int"
+        },
+        {
+            "name": "mcc_mnc_end",
+            "type": "int"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "OutputTest",
+  "fields": [
+    {
+      "name": "addressAndNumber",
+      "type": "string"
+    },
+    {
+      "name": "addressAndNumberTestTwo",
+      "type": "string"
+    },
+    {
+      "name": "numberWithCountryPrefix",
+      "type": "string"
+    }
+  ]
+}

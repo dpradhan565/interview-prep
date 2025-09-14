@@ -1,0 +1,25 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"enrichimsi",
+  "fields":[
+    {
+      "name":"imsi",
+      "type":"long"
+    },
+    {
+      "name":"marketCode",
+      "type":"string"
+    },
+    {
+      "name":"entitlement",
+      "type":"long"
+    },
+    {
+      "name":"eventTime",
+      "type":"long"
+    }
+  ]
+}
+
+

@@ -1,0 +1,6 @@
+### **Two Pointers**
+7.Two Sum: Sorted Array
+8. Valid Palindrome
+9. 3Sum
+10. Container With Most Water
+11. Trapping Rain Water

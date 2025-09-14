@@ -1,0 +1,96 @@
+table1 table1
+
+SELECT t2.
+FROM table1 t1
+RIGHT JOIN table2 t2
+ON t1.col_same = t2.col_same;
+
+
+List
+list.stream.flatMap(List::stream).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()))
+.entrySet().stream().filter(entry -> entry.getValue()==1).map(Entry::getValue).stream().sorted(Comparator.naturalOrder());
+
+@RestController
+@RequestMapping("/")
+Employeecontroller{
+
+@Service
+private EmployeeService empService;
+
+@GetMapping("/employeeDetails")
+ResponseEntity<Employee> getEmployeeDetails(@RequestParam("id") String id){
+Employee emp = empService.getEmployeeById(id);
+return ResponseEntity.body(emp).status(200);
+
+}
+
+
+}
+
+list of mobile objects
+        brand -> price 20,30000
+		
+list.stream().filter(mobile -> mobile.getBrand().equals("Samsung")).filter();
+
+list.stream().collect(Collectors.groupingBy(Mobile::getBrand,Collectorsmappping(Mobile::getModel),Collectors.toList)).entrySet().stream().forEach();
+
+list.stream().sorted(Comparator.revrseOrder()).skip(1).findFirst().get()
+
+brand, model
+
+
+
+public class Singleton{
+
+private static volatile Singleton INSTANCE = null;
+
+Singleton(){
+
+}
+public Singleton getInstance(){
+	if(INSTANCE == null){
+	synchronized(Singleton.class){
+	if(INSTANCE == null){
+	INSTANCE = new Singleton();
+	}
+	}
+	}
+return INSTANCE;
+}
+
+
+}
+
+Is locking method level or object level using synchronized
+groupcoordinator in kafka
+
+class A
+{
+    void m1()
+    {
+        System.out.println("A");
+    }
+}
+class B extends A
+{
+    void m1()
+    {
+        System.out.println("B");
+    }
+    void m2()
+    {
+        System.out.println("B");
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+        A a=new B();
+        a.m2();
+    }
+}
+
+SELECT salary
+FROM employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1
+

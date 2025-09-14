@@ -1,0 +1,2 @@
+200001:{ "subscriberId": "200001", "sessionId": "0001", "v1": 662, "v2": 210, "seq": 1, "split": {"string": "1"},  "date": "2023-12-10T18:00:00.000Z" }
+200002:{ "subscriberId": "200002", "sessionId": "0001", "v1": 662, "v2": 210, "seq": 1, "split": null,  "date": "2023-12-10T18:00:00.000Z" }

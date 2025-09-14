@@ -1,0 +1,72 @@
+bootstrapServers: kafka:9092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+#    - streams-input-json
+outputTopic: streams-output
+scriptEngine: GRAALVMJS
+#outputPayload: JSON
+#inputPayload: JSON
+numStreamThreads: 4
+topology:
+  # - stage: Custom
+  #   scriptEngine: NASHORN
+  #   config:
+  #     script: |
+  #       function onCustom(_stream) {
+  #           //var Date = Java.type("java.util.Date");
+  #           //var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
+  #           //var parser = new SimpleDateFormat("yyyyMMddHHmmss");
+  #           return _stream.peek(function(_key, _value) { 
+  #               print("=======  BEFORE  ================");
+  #               var datetime = _value.get("datetime");
+  #               print("Date:     " + new Date());
+  #               //print("CDR Date: " + parser.parse(datetime))
+  #               print("KEY:      " + _key);
+  #               print("VALUE:    " + _value);
+  #               print("=================================");
+  #           });
+  #       }
+  - stage: Aggregation
+    config:
+      outputSchema: /home/openet/output.avsc
+      aggregateSchema: /home/openet/output.avsc
+      selectKeys: subscriber_id
+      timeWindow: 10m
+      flushInactivity: 10m
+      # cycleEndDay: cycle_day
+      sumFields: used
+      firstValueFields: subscriber_id
+      lastValueFields: datetime
+      # gracePeriod: 10m
+      #pastCycleGracePeriod: 5m
+      ##pastWindowFlushInactivity: 5m
+      ##cronSchedules: 
+      ##  - 0 1/15 * * * *
+      storeName: aggregation-store
+      script: /home/openet/hookpoints.js
+  # - stage: Custom
+  #   scriptEngine: NASHORN
+  #   config:
+  #     script: |
+  #       function onCustom(_stream) {
+  #           //var Date = Java.type("java.util.Date");
+  #           //var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
+  #           //var parser = new SimpleDateFormat("yyyyMMddHHmmss");
+
+  #           return _stream.peek(function(_key, _value) { 
+  #               print("=======  AFTER=  ================");
+  #               var datetime = _value.get("datetime");
+  #               print("Date:     " + new Date());
+  #               //print("CDR Date: " + parser.parse(datetime))
+  #               print("KEY:      " + _key);
+  #               print("VALUE:    " + _value);
+  #               print("=================================");
+  #           });
+  #       }
+cacheMaxBytesBuffering: 0
+commitIntervalMs: 30000
+numStreamThreads: 6
+compressionType: snappy
+eventTime: datetime
+eventTimeFormat: yyyyMMddHHmmss

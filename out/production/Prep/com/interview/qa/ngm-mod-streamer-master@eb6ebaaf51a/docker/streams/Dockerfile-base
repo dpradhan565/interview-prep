@@ -1,0 +1,26 @@
+ARG BASE=dependencies.openet.com:5000/openet-public/sba-base-container-jdk17:4.4.8
+ARG SBA_BASE_IMAGE=artifactory.openet.com:5000/sba/sba-core:15.0.1
+ARG ROCKSDB=artifactory.openet.com:5000/odf/rocksdbjni-container:2.3.11
+
+# STAGE 1 - Builder
+FROM $SBA_BASE_IMAGE AS builder
+FROM $ROCKSDB AS rocksdb
+
+### STAGE 2 - Main container
+FROM $BASE
+
+ARG USER=openet
+ARG SBA_DIR=/opt/deploy/SBA
+ARG BASEDIR=/opt/deploy
+
+# add openet user files to base image
+COPY --from=builder /etc/passwd /etc/passwd
+COPY --from=builder /etc/group /etc/group
+COPY --from=builder /etc/sudoers.d /etc/sudoers.d
+COPY --chown=$USER:$USER --from=builder /home/$USER/.bashrc /home/$USER/.bashrc
+
+WORKDIR $SBA_DIR
+COPY --from=builder $BASEDIR $BASEDIR
+ADD --chown=$USER:$USER https://artifactory.openet.com/artifactory/repo1-cache/org/rocksdb/rocksdbjni/6.29.4.1/rocksdbjni-6.29.4.1-linux64-musl.jar /tmp
+RUN cd lib/; jar xvf /tmp/rocksdbjni-6.29.4.1-linux64-musl.jar librocksdbjni-linux64-musl.so
+RUN echo "-Djava.library.path=/opt/deploy/SBA/lib" > config/java-options/rocksdb-options

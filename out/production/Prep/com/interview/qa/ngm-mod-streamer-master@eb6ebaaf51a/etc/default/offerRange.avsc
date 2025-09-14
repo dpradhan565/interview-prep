@@ -1,0 +1,31 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"offer",
+  "fields":[
+    {
+      "name":"offerId_start",
+      "type":"long"
+    },
+    {
+      "name":"offerId_end",
+      "type":"long"
+    },
+    {
+      "name":"offerName",
+      "type":"string"
+    },
+    {
+      "name":"entitlement",
+      "type":"long"
+    },
+    {
+      "name":"renewalDate",
+      "type":"string"
+    },
+    {
+      "name":"eventTime",
+      "type":"long"
+    }
+  ]
+}

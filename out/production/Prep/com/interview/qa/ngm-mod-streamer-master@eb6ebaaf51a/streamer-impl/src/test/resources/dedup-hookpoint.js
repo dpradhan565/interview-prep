@@ -1,0 +1,27 @@
+var builtIn = Java.type('com.openet.odf.streamer.impl.builtin.BuiltIn')
+var timeManipulationBuiltIn = Java.type('com.openet.odf.streamer.impl.builtin.TimeManipulationBuiltIn')
+
+function onDuplicate(_key, _value) {
+    //invoking builtin functions in deduplication hookpoint
+    var strLPad = builtIn.strLPad(_key,'c','2')
+    var getDate = timeManipulationBuiltIn.getDate()
+    var getLocalTime = timeManipulationBuiltIn.getLocalTime()
+    var f1 = builtIn.strPad(_value.get('f1'),'d','7')
+    var FileWriter = Java.type('java.io.FileWriter')
+    var SimpleDateFormat = Java.type('java.text.SimpleDateFormat')
+    var File = Java.type('java.io.File')
+    var file = new FileWriter('./duplicate.txt', false)
+    var sdf = new SimpleDateFormat('yyyyMMdd')
+    var sdf2 = new SimpleDateFormat('yyyy/MM/dd ')
+    var lt = new SimpleDateFormat('hhmmss')
+    var lt2 = new SimpleDateFormat('HH:mm:ss')
+    file.write(sdf2.format(sdf.parse(getDate)))
+    file.write(lt2.format(lt.parse(getLocalTime)))
+    file.write(' - ')
+    file.write(_value.toString())
+    file.write(' - modifield f1 value - '+f1)
+    file.write('\n')
+    file.close()
+    var fileDelete = new File('./duplicate.txt')
+    fileDelete.delete()
+}

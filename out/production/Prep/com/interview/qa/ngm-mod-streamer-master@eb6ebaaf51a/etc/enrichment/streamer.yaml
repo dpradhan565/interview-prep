@@ -1,0 +1,27 @@
+bootstrapServers: kafka:9092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+topology:
+  - stage: Enrichment
+    config:
+        refTableName: refmcc
+        refTableTopic: streams-input-enrich
+        refTableKey: subscriber_id&mcc_mnc_start:mcc_mnc_end
+        enrichSchema: /home/openet/enrich.avsc
+        enrichFields: subscriber_id&mcc_mnc:refmcc:network:network
+        errorTopic: streams-error
+        enrichStrategy: keyRange
+
+##producerInterceptorClasses: com.openet.odf.interceptors.producerinterceptor.ReportProducerInterceptor
+##producerAuditFields: "timestamp,partition,offset,topic,value"
+##producerReportTopic: streams-report
+##consumerInterceptorClasses: com.openet.odf.interceptors.consumerinterceptor.ReportConsumerInterceptor
+##consumerAuditFields: "timestamp,partition,offset,topic,value"
+##consumerReportTopic: streams-report
+cacheMaxBytesBuffering: 0
+commitIntervalMs: 30000
+numStreamThreads: 6
+compressionType: snappy
+

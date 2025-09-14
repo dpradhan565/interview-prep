@@ -1,0 +1,21 @@
+package com.openet.drools.validation
+
+import com.openet.odf.streamer.impl.drools.RecordFact
+import com.openet.odf.streamer.impl.builtin.BuiltIn
+import com.openet.odf.streamer.impl.builtin.TimeManipulationBuiltIn
+import com.openet.odf.streamer.impl.drools.PredicateFact
+import java.util.Map
+import java.lang.Long
+
+dialect "mvel"
+
+rule "MinMaxLength rule.7 0"
+    salience 0
+    dialect "mvel"
+when
+    $record : RecordFact( !(isLengthMinimum(getField("eircode"), "3") && isLengthMaximum(getField("eircode"), "10")) )
+then
+$record.addFailedRuleLabels("rule.7");
+$record.addCategory("testCategory");
+
+end

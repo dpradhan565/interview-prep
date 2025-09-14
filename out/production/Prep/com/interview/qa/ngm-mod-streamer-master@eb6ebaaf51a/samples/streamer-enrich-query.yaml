@@ -1,0 +1,35 @@
+replicaCount: 1
+fullnameOverride: sample-streamer-1
+resourcePath: odf_streamer
+image:
+  repository: artifactory.openet.com:5000/odf/odf-streamer
+  tag: "2.13.2-ODF-7040-SNAPSHOT"
+  pullPolicy: Always
+env:
+  - name: DEBUG_PORT
+    value: '5555'
+  - name: DEBUG_SUSPENDED
+    value: 'y'
+serviceAccount:
+  create: true
+service:
+  type: ClusterIP
+  port: 9001
+streamerConfig:
+  appId: sample-streamer-enrich1
+  inputTopics: [streams-input]
+  outputTopic: streams-output
+  stages: Enrichment
+  enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-ref-offers
+    refTableKey: offerId
+    refIndexes: offerId:NavigableIndex,offerName:HashIndex
+    enrichQuery: equal("offerId",$v_offerId)
+    enrichSchema: /home/openet/enriched.avsc
+    enrichFields: refOffers:offerName:offerName
+    errorTopic: streams-error
+    enrichStrategy: query
+  serverPort: 9001
+logging:
+  logLevel: DEBUG

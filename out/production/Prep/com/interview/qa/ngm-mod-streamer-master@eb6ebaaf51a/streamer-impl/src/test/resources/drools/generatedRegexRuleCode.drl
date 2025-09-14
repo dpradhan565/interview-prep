@@ -1,0 +1,23 @@
+package com.openet.drools.validation
+
+import com.openet.odf.streamer.impl.drools.RecordFact
+import com.openet.odf.streamer.impl.builtin.BuiltIn
+import com.openet.odf.streamer.impl.builtin.TimeManipulationBuiltIn
+import com.openet.odf.streamer.impl.drools.PredicateFact
+import java.util.Map
+import java.lang.Long
+
+dialect "mvel"
+
+rule "Regex rule.0 0"
+    salience 0
+    dialect "mvel"
+when
+    $record : RecordFact( !(getField("f1") matches "H\\w+" && getField("f2") matches "H\\w+") )
+then
+$record.addFailedRuleLabels("rule.0");
+$record.addCategory("testCategory");
+
+end
+
+

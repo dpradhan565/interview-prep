@@ -1,0 +1,67 @@
+bootstrapServers: kafka:9092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+    - streams-invalid-input
+    - streams-no-field
+outputTopic: streams-output
+topology:
+  - stage: Custom
+    alias: BeforeLogger
+    config:
+      script: |
+        function onCustom(_stream) {
+            return _stream.peek(function(_key, _value) { 
+                print("=======  BEFORE  ================");
+                print("KEY:   " + _key);
+                print("VALUE: " + _value);
+                print("=================================");
+            });
+        }
+  - stage: Split
+    alias: Split
+    config:
+      splitKeys: split
+      errorDestination: $s_ErrorLogger
+      successDestination: $s_SuccessLogger
+      errorCategory: CAT_ERROR_01
+      script: |
+        var ArrayList = Java.type('java.util.ArrayList');
+        function onSplit(_originalValue, _resultValues) {
+            var result = new ArrayList();
+            for (var i = 0; i < _resultValues.size(); i++) {
+                print("Adding record: " + _resultValues.get(i));
+                if (_resultValues.get(i).get("split") != null) {
+                  _resultValues.get(i).put("split", "splited_" + _resultValues.get(i).value().get("split"));
+                  result.add(_resultValues.get(i));
+                }
+            }
+            return result;
+        }
+  - stage: Custom
+    alias: SuccessLogger
+    config:
+      successDestination: streams-output
+      script: |
+        function onCustom(_stream) {
+            return _stream.peek(function(_key, _value) { 
+                print("=======  AFTER SUCCESS============");
+                print("KEY:   " + _key);
+                print("VALUE: " + _value);
+                print("=================================");
+            });
+        }
+  - stage: Custom
+    alias: ErrorLogger
+    config:
+      successDestination: streams-output
+      script: |
+        function onCustom(_stream) {
+            return _stream.peek(function(_key, _value) { 
+                print("=======  AFTER ERROR  ===========");
+                print("KEY:   " + _key);
+                print("VALUE: " + _value);
+                print("=================================");
+            });
+        }
+numStreamThreads: 1

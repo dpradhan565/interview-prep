@@ -1,0 +1,95 @@
+= Kafka Streams Rules with Drools - Implementation Design
+Berchris Requiao <requiaob@amdocs.com>
+:doctype: book
+:icons: font
+:source-highlighter: rouge
+:docinfo: private
+:pagenums:
+:toc: left
+:toclevels: 4
+:tabsize: 4
+:sectlinks:
+:imagesdir: images
+
+:streamsrc: ../../main/java/com/openet/odf/streamer/impl
+:devguide: https://kafka.apache.org/32/documentation/streams/developer-guide/processor-api.html#defining-a-stream-processor
+:droolsdoc: https://docs.drools.org/7.73.0.Final/drools-docs/html_single/#kie-sessions-stateful-con_decision-engine
+:kiemoddoc: https://docs.drools.org/7.73.0.Final/drools-docs/html_single/#_builddeployutilizeandrunsection
+:droolslangref: https://docs.drools.org/7.73.0.Final/drools-docs/html_single/#_droolslanguagereferencechapter
+:mediationdoc: https://udocs.openet.com/odf/2.8.0/odf/overview/ref/r_odf_streamer.html
+:streamerdoc: https://udocs.openet.com/odf/2.8.0/odf/overview/ref/r_odf_streamer_top.html
+
+:diagramsdir: diagrams
+
+[#abstract]
+This document describe in more details the initial implementation design of rule validation in the processing layer using drools as the rule engine to evaluate the records passing throw the streamer validation stage.
+
+[IMPORTANT]
+.Required Knowledge
+====
+To implement the rules in the _Mediation Layer_ using _Drools_ it is required have some knowledge in following technologies:
+
+. _Kafka Streams_ (part of the _Kafka_ API). Find more on {devguide}[Kafka Developer Guide].
+. _ODF Mediation Layer_ (more specifically _Streamer Service_). Find more on {mediationdoc}[Mediation Layer] and {streamerdoc}[Streamer Service] user documentation.
+. _Drools Rule Language Reference_. Find more on {droolslangref}[Drools Engine - Rule Language Reference].
+====
+
+[#intro]
+== Introduction
+The implementation design for this solution has take in account the importance of adhere to the _Open-closed principle_, notably in regarding the rule entity, considering this entity is likely to be implemented by different developers as well as it has high chances of new rules to be included in the near future.
+
+Essentially, the validation stage would read from the streamer configuration file a list of rule containing each rule and its parameters. From there, the streamer should validate and convert this list of rules into a list of specific rule objects. Once this new list has all the rules converted, another entity is responsible (in line with _Single-responsibility Principle_) to read this list, generates the definitive DRLfootnote:drl[DRL stands for Drools Rule Language.] code, compiles it and provides a KIEfootnote:kie[KIE stands for _Knowledge Is Everything_ and is the name of the umbrella project which _Drools_ is included in.] session in return.
+
+[TIP]
+In Drools, a KIEfootnote:kie[] stores and executes runtime data. In This implementation the KIEfootnote:kie[] is created directly from a KIEfootnote:kie[] container.
+
+To address the requirements mentioned previously the resulting _Class Diagram_ is displayed below.
+
+[#class-diagram,reftext=class diagram]
+.Validation rule class diagram
+include::{diagramsdir}/drools-class-diagram.adoc[]
+
+[#droolrule]
+== _DroolRule_ Implementation
+In this design the _DroolRule_ interface plays an important role because it provides the method that will contain the implementation to generate the _Drools_ rule and that has to be implemented by every streamer rules class. To enforce code adherence to the _Open-closed principle_, whenever a new rule is added it has to extend the _StreamerRule_ abstract class which implements _DroolRule_ interface and therefore ensuring that the new rule is going to implement its own _getRuleDesc_ method.
+
+With this approach who is going to implement a new rule do not need to care about how the _Drools_ rule code will end up into a _Drools_ package. The only thing the rule developer have to care about it is basically about their own rule code. With that the rule developer have a level of separation of concerns when implementing his rule.
+
+Below is displayed the _getRuleDesc_ code for the _RegexRule_ class.
+
+====
+.Drools rule implementation
+[source%linenums,java,indent=0]
+....
+include::{streamsrc}/drools/rules/RegexRule.java[tag=getRule]
+....
+<1> Creates the salience attribute descriptor.
+<2> Creates the pattern descriptor for the _RecordFact_.
+<3> Creates an expression constraint descriptor for each field from the rule.
+<4> Add the created pattern descriptor to the "_and_" descriptor.
+<5> Add the consequences of the _Drools_ for the rule to be generated.
+
+.Field expression constraint
+[source,java,indent=0]
+....
+include::{streamsrc}/drools/rules/RegexRule.java[tag=eachConstraint]
+....
+====
+
+It might seem a complex code at first, but it simpler than it looks at first glance. The creation a rule can be broken into 4 main pieces. Assign a name for the rule by calling `setName` method, then add an attribute, such as _salience_ and, last but not least, add the consequences using `setConsequence` method. In the code above you can see each of these rule elements being created and assigned to the resulting rule.
+
+There is one last thing that has to be considered when implementing a new _streamer rule_, and it is the `RuleMapper` class. When _ODF Streamer_ reads its configuration file containing the rules it is `RuleMapper` responsibility, first check if the rule definition is correct and then convert each rule into its respective `StreamerRule` instance. This means that new rule will also require inclusion of the logic describing how to convert the values coming from the configuration into this new `StreamerRule`.
+
+Below is displayed the code where the regexp rule coming from the configuration is converted into its actual _RegexRule_ object.
+
+====
+.`ConfigRule` to `RegexRule` mapper
+[source%linenums,java,indent=0]
+....
+include::{streamsrc}/drools/RuleMapper.java[tag=mapFromRule]
+....
+====
+
+[#conclusion]
+== Helper Classes
+The main points necessary to implement any new rule has been mentioned in previous sections. Although there are 2 more classes found in the <<class-diagram>> that has not been discussed too much and the reason for that is because the engineers working in creating a new rule should not need to modify those too class in the majority of cases. They are the classes `StatelessKieSessionFactory` and `RecordFact`. The first, its only job is receive a list of `DroolsRule` and from that create and build a _Drools_ package with all the rules that the record need to be validated against. This class also gives a session in return where it will be included the `RecordFact`. This `RecordFact` also should be changing too frequently, and it is the reason why it has not been mentioned too much in the previous sections as well.

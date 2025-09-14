@@ -1,0 +1,127 @@
+<!--~
+  ~ Copyright 2015 Confluent Inc.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~-->
+
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2
+          http://maven.apache.org/xsd/assembly-1.1.2.xsd">
+    <id>bundles</id>
+    <formats>
+        <format>tar.gz</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <fileSets>
+        <fileSet>
+            <directory>${project.parent.basedir}/package/java-options</directory>
+            <outputDirectory>/opt/deploy/SBA/bin/java-options</outputDirectory>
+            <includes>
+                <include>*</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/documentation</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles</outputDirectory>
+            <includes>
+                <include>changelog.md</include>
+            </includes>
+            <excludes>
+                <exclude>*sources*</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/streamer-impl/target</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/app-bundles</outputDirectory>
+            <includes>
+                <include>streamer-impl-*.jar</include>
+            </includes>
+            <excludes>
+                <exclude>*sources*</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/streamer-provider-api/target</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/app-bundles</outputDirectory>
+            <includes>
+                <include>streamer-provider-api-*.jar</include>
+            </includes>
+            <excludes>
+                <exclude>*sources*</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/streamer-provider-impl/target</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/app-bundles</outputDirectory>
+            <includes>
+                <include>streamer-provider-impl-*.jar</include>
+            </includes>
+            <excludes>
+                <exclude>*sources*</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/streamer-api/target</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/app-bundles</outputDirectory>
+            <includes>
+                <include>streamer-api-*.jar</include>
+            </includes>
+            <excludes>
+                <exclude>*sources*</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/streamer-impl/target/dependencies</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/sba-core</outputDirectory>
+            <includes>
+                <include>provider-annotations-${provider.annotations.version}.jar</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/thirdparty-bundles/target/bundles</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/sba-core</outputDirectory>
+            <includes>
+                <include>*.jar</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/thirdparty-bundles/target/bundles</directory>
+            <outputDirectory>/opt/deploy/SBA/lib</outputDirectory>
+            <includes>
+                <include>js-*jar</include>
+                <include>regex-*jar</include>
+                <include>graal-sdk-*jar</include>
+                <include>truffle-api-*jar</include>
+                <include>icu4j-*jar</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/streamer-provider-impl/target/classes</directory>
+            <outputDirectory>/opt/deploy/SBA/bundles/app-bundles</outputDirectory>
+            <includes>
+                <include>version.txt</include>
+            </includes>
+            <excludes>
+                <exclude>*sources*</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.parent.basedir}/package/target</directory>
+            <outputDirectory>/opt/deploy/SBA/lib</outputDirectory>
+            <includes>
+                <include>*.jar</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>

@@ -1,0 +1,142 @@
+{
+	"namespace": "com.avro.mapper",
+	"type": "record",
+	"name": "OutputUser",
+	"fields": [
+		{
+			"name": "person",
+			"type": {
+				"type": "map",
+				"values": "string"
+			}
+		},
+		{
+			"name": "contactInfo",
+			"type": {
+				"type": "record",
+				"name": "contactInfo",
+				"fields": [
+					{
+						"name": "emailAddress",
+						"type": "string"
+					},
+					{
+						"name": "workPhoneNumber",
+						"type": "string"
+					},
+					{
+						"name": "personalPhoneNumber",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "address",
+			"type": {
+				"type": "array",
+				"items": "string"
+			}
+		},
+		{
+			"name": "timestamp",
+			"type": "long"
+		},
+		{
+			"name": "gadgets",
+			"type": [
+				"null",
+				{
+					"type": "array",
+					"items": {
+						"type": "record",
+						"name": "gadget",
+						"fields": [
+							{
+								"name": "touchscreen",
+								"type": [
+									"null",
+									"boolean"
+								],
+								"default": null
+							},
+							{
+								"name": "usingmicrochip",
+								"type": [
+									"null",
+									"boolean"
+								],
+								"default": null
+							},
+							{
+								"name": "brand",
+								"type": [
+									"null",
+									"string"
+								],
+								"default": null
+							},
+							{
+								"name": "name",
+								"type": [
+									"null",
+									"string"
+								],
+								"default": null
+							},
+							{
+								"name": "apps",
+								"type": [
+									"null",
+									{
+										"type": "array",
+										"items": [
+											"null",
+											"string"
+										]
+									}
+								],
+								"default": null
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "gadgetsMinimal",
+			"type": {
+				"type": "array",
+				"items": {
+					"type": "record",
+					"name": "gadgetMin",
+					"fields": [
+						{
+							"name": "smartdevice",
+							"type": [
+								"null",
+								"boolean"
+							],
+							"default": null
+						},
+						{
+							"name": "brandAndType",
+							"type": [
+								"null",
+								"string"
+							],
+							"default": null
+						},
+						{
+							"name": "apps",
+							"type": {
+								"type": "array",
+								"items": "string"
+							}
+						}
+					]
+				}
+			}
+		}
+	]
+}

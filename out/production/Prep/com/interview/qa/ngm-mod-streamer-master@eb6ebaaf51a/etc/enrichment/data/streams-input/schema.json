@@ -1,0 +1,43 @@
+{
+    "type": "record",
+    "name": "com.example.cdr.Ro",
+    "namespace": "com.example.cdr",
+    "fields": [
+        {
+            "name": "record_type",
+            "type": "string"
+        },
+        {
+            "name": "subscription_id",
+            "type": "string"
+        },
+        {
+            "name": "balance_id",
+            "type": "string"
+        },
+        {
+            "name": "offer_entlmt_name",
+            "type": "string"
+        },
+        {
+            "name": "msisdn",
+            "type": "string"
+        },
+        {
+            "name": "imsi",
+            "type": "string"
+        },
+        {
+            "name": "subscriber_id",
+            "type": "string"
+        },
+        {
+            "name": "subscriber_type",
+            "type": "string"
+        },
+        {
+            "name": "charge_type",
+            "type": "string"
+        }
+    ]
+}

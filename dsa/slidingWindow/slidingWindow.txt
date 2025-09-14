@@ -1,0 +1,19 @@
+Fixed:
+1.Max sum of a sub array of size 'k'
+2.First negative number in every subarray of size K
+3.Find the number of occurences of anagrams of the pattern 'p' in the string 's'
+4.Max/Min in each subarray of size K
+
+Variable:
+1.Max/Min subarray of sum K
+2.Longest substring with k unique characters
+3.Pick toys
+4.Longest substring with no repeating characters
+5.Minimum window substring
+
+Best time to buy and sell stock
+Longest substring without repeating characters
+Longest repeating character replacement
+Permutation in a string
+Minimum window substring
+Sliding window maximum

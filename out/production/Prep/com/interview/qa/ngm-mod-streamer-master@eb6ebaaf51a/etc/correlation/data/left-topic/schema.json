@@ -1,0 +1,27 @@
+{
+    "namespace": "com.avro.mapper",
+    "type": "record",
+    "name": "UserEvents",
+    "fields": [
+        {
+            "name": "firstName",
+            "type": "string"
+        },
+        {
+            "name": "lastName",
+            "type": "string"
+        },
+        {
+            "name": "expectedResult",
+            "type": "string"
+        },
+        {
+            "name": "event",
+            "type": "string"
+        },
+        {
+            "name": "date",
+            "type": "string"
+        }
+    ]
+}

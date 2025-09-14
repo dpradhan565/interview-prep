@@ -1,0 +1,4 @@
+Design Patterns Used:
+1. Strategy
+2. Mediator
+3. Observer

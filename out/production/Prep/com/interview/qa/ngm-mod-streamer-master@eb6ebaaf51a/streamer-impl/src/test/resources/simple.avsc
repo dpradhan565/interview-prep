@@ -1,0 +1,27 @@
+{
+    "type": "record",
+    "namespace": "odf_default",
+    "name": "input",
+    "fields": [
+        {
+            "name": "f1",
+            "type": "string"
+        },
+        {
+            "name": "f2",
+            "type": "string"
+        },
+        {
+            "name": "v1",
+            "type": "int"
+        },
+        {
+            "name": "v2",
+            "type": ["null", "int"]
+        },
+        {
+            "name": "t1",
+            "type": "long"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "OutputUser",
+  "fields": [
+    {
+      "name": "booleanResult",
+      "type": "boolean"
+    }
+  ]
+}

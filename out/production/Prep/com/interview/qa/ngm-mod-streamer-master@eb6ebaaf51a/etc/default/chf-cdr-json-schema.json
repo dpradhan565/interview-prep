@@ -1,0 +1,2761 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PDU Session Charging Chf Record Data",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "recordType": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "recordingNetworkFunctionId": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "subscriberIdentifier": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "nfConsumerInformation": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "$ref": "#/definitions/NFIdentification"
+        }
+      ]
+    },
+    "multipleUnitUsage": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MultipleUnitUsage"
+          }
+        }
+      ]
+    },
+    "recordOpeningTime": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "duration": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "recordSequenceNumber": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "causeForRecordClosing": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "diagnostics": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "localRecordSequenceNumber": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "recordExtensions": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {}
+      ]
+    },
+    "pduSessionChargingInformation": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "$ref": "#/definitions/PDUSessionChargingInformation"
+        }
+      ]
+    },
+    "roamingQBCInformation": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "$ref": "#/definitions/RoamingQBCInformation"
+        }
+      ]
+    },
+    "uPFID": {
+      "oneOf": [
+        {
+          "type": "null",
+          "title": "Not included"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "NFIdentification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nodeFunctionality": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "AMF",
+                "SMF",
+                "SMSF"
+              ]
+            }
+          ]
+        },
+        "nFIPv4Address": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "nFPLMNID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "nFName": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "nFIPv6Address": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "nFFqdn": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "PlmnId": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mcc": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "mnc": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "MultipleUnitUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ratingGroup": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "requestedUnit": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/RequestedUnit"
+            }
+          ]
+        },
+        "vendorSpecific-007898": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/VendorSpecific007898MultipleUnitUsage"
+            }
+          ]
+        },
+        "usedUnitContainer": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UsedUnitContainer"
+              }
+            }
+          ]
+        },
+        "uPFID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "RequestedUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "totalVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "uplinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "downlinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "serviceSpecificUnits": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "VendorSpecific007898MultipleUnitUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "serviceIdentifiers": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "UsedUnitContainer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "serviceId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "quotaManagementIndicator": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ONLINE_CHARGING",
+                "OFFLINE_CHARGING"
+              ]
+            }
+          ]
+        },
+        "triggers": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Trigger"
+              }
+            }
+          ]
+        },
+        "triggerTimestamp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "time": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "totalVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "uplinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "downlinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "serviceSpecificUnits": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "eventTimeStamps": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "localSequenceNumber": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "pDUContainerInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PDUContainerInformation"
+            }
+          ]
+        }
+      }
+    },
+    "Trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triggerType": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "QUOTA_THRESHOLD",
+                "QHT",
+                "FINAL",
+                "QUOTA_EXHAUSTED",
+                "VALIDITY_TIME",
+                "OTHER_QUOTA_TYPE",
+                "FORCED_REAUTHORISATION",
+                "UNUSED_QUOTA_TIMER",
+                "UNIT_COUNT_INACTIVITY_TIMER",
+                "ABNORMAL_RELEASE",
+                "QOS_CHANGE",
+                "VOLUME_LIMIT",
+                "TIME_LIMIT",
+                "PLMN_CHANGE",
+                "USER_LOCATION_CHANGE",
+                "RAT_CHANGE",
+                "UE_TIMEZONE_CHANGE",
+                "TARIFF_TIME_CHANGE",
+                "MAX_NUMBER_OF_CHANGES_IN_CHARGING_CONDITIONS",
+                "MANAGEMENT_INTERVENTION",
+                "CHANGE_OF_UE_PRESENCE_IN_PRESENCE_REPORTING_AREA",
+                "CHANGE_OF_3GPP_PS_DATA_OFF_STATUS",
+                "SERVING_NODE_CHANGE",
+                "REMOVAL_OF_UPF",
+                "ADDITION_OF_UPF",
+                "START_OF_SERVICE_DATA_FLOW"
+              ]
+            }
+          ]
+        },
+        "triggerCategory": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "IMMEDIATE_REPORT",
+                "DEFERRED_REPORT"
+              ]
+            }
+          ]
+        },
+        "timeLimit": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "volumeLimit": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "volumeLimit64": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "maxNumberOfccc": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "PDUContainerInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeofFirstUsage": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "timeofLastUsage": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "qoSInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/QosData"
+            }
+          ]
+        },
+        "userLocationInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/UserLocation"
+            }
+          ]
+        },
+        "uetimeZone": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "servingNodeID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ServingNetworkFunctionID"
+              }
+            }
+          ]
+        },
+        "presenceReportingAreaInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/PresenceInfo"
+              }
+            }
+          ]
+        },
+        "sponsorIdentity": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "applicationserviceProviderIdentity": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "chargingRuleBaseName": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "3gppPSDataOffStatus": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            }
+          ]
+        },
+        "aFCorrelationInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "rATType": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "NR",
+                "EUTRA",
+                "WLAN",
+                "VIRTUAL"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "QosData": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qosId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "maxbrUl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "maxbrDl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "gbrUl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "gbrDl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "arp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Arp"
+            }
+          ]
+        },
+        "qnc": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "priorityLevel": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "averWindow": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "maxDataBurstVol": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "reflectiveQos": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "sharingKeyDl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "sharingKeyUl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "maxPacketLossRateDl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "maxPacketLossRateUl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "defQosFlowIndication": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "5qi": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "Arp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "priorityLevel": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "preemptCap": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "NOT_PREEMPT",
+                "MAY_PREEMPT"
+              ]
+            }
+          ]
+        },
+        "preemptVuln": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "NOT_PREEMPTABLE",
+                "PREEMPTABLE"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "UserLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eutraLocation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/EutraLocation"
+            }
+          ]
+        },
+        "nrLocation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/NrLocation"
+            }
+          ]
+        },
+        "n3gaLocation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/N3gaLocation"
+            }
+          ]
+        }
+      }
+    },
+    "EutraLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tai": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Tai"
+            }
+          ]
+        },
+        "ecgi": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Ecgi"
+            }
+          ]
+        },
+        "ageOfLocationInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "ueLocationTimestamp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "geographicalInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "geodeticInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "globalNgenbId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/GlobalRanNodeId"
+            }
+          ]
+        }
+      }
+    },
+    "Tai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plmnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "tac": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "Ecgi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plmnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "eutraCellId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "GlobalRanNodeId": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plmnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "n3IwfId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "ngeNbId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "gNbId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/GNbId"
+            }
+          ]
+        }
+      }
+    },
+    "GNbId": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bitLength": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "gNBValue": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "NrLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tai": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Tai"
+            }
+          ]
+        },
+        "ncgi": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Ncgi"
+            }
+          ]
+        },
+        "ageOfLocationInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "ueLocationTimestamp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "geographicalInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "geodeticInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "globalGnbId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/GlobalRanNodeId"
+            }
+          ]
+        }
+      }
+    },
+    "Ncgi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plmnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "nrCellId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "N3gaLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "n3gppTai": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Tai"
+            }
+          ]
+        },
+        "n3IwfId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "ueIpv4Addr": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "ueIpv6Addr": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "portNumber": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "ServingNetworkFunctionID": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "servingNetworkFunctionInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/NFIdentification"
+            }
+          ]
+        },
+        "aMFId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "PresenceInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "praId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "presenceState": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "IN_AREA",
+                "OUT_OF_AREA",
+                "UNKNOWN",
+                "INACTIVE"
+              ]
+            }
+          ]
+        },
+        "trackingAreaList": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Tai"
+              }
+            }
+          ]
+        },
+        "ecgiList": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Ecgi"
+              }
+            }
+          ]
+        },
+        "ncgiList": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Ncgi"
+              }
+            }
+          ]
+        },
+        "globalRanNodeIdList": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/GlobalRanNodeId"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "PDUSessionChargingInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chargingId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "userInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/UserInformation"
+            }
+          ]
+        },
+        "userLocationinfo": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/UserLocation"
+            }
+          ]
+        },
+        "userLocationTime": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "presenceReportingAreaInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/PresenceInfo"
+              }
+            }
+          ]
+        },
+        "uetimeZone": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "pduSessionInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PDUSessionInformation"
+            }
+          ]
+        },
+        "unitCountInactivityTimer": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "rANSecondaryRATUsageReport": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/RANSecondaryRATUsageReport"
+            }
+          ]
+        }
+      }
+    },
+    "UserInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "servedGPSI": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "servedPEI": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "unauthenticatedFlag": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "roamerInOut": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "IN_BOUND",
+                "OUT_BOUND"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "PDUSessionInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "networkSlicingInfo": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/NetworkSlicingInfo"
+            }
+          ]
+        },
+        "pduSessionID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "pduType": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "IPV4",
+                "IPV6",
+                "IPV4V6",
+                "UNSTRUCTURED",
+                "ETHERNET"
+              ]
+            }
+          ]
+        },
+        "sscMode": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "SSC_MODE_1",
+                "SSC_MODE_2",
+                "SSC_MODE_3"
+              ]
+            }
+          ]
+        },
+        "servingNetworkFunctionID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/ServingNetworkFunctionID"
+            }
+          ]
+        },
+        "ratType": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "NR",
+                "EUTRA",
+                "WLAN",
+                "VIRTUAL"
+              ]
+            }
+          ]
+        },
+        "dnnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "dnnSelectionMode": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "VERIFIED",
+                "UE_DNN_NOT_VERIFIED",
+                "NW_DNN_NOT_VERIFIED"
+              ]
+            }
+          ]
+        },
+        "chargingCharacteristics": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "chargingCharacteristicsSelectionMode": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "HOME_DEFAULT",
+                "ROAMING_DEFAULT",
+                "VISITING_DEFAULT"
+              ]
+            }
+          ]
+        },
+        "startTime": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "stopTime": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "sessionStopIndicator": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "pduAddress": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PDUAddress"
+            }
+          ]
+        },
+        "diagnostics": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "authorizedQoSInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/AuthorizedDefaultQos"
+            }
+          ]
+        },
+        "subscribedQoSInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/SubscribedDefaultQos"
+            }
+          ]
+        },
+        "authorizedSessionAMBR": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Ambr"
+            }
+          ]
+        },
+        "subscribedSessionAMBR": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Ambr"
+            }
+          ]
+        },
+        "servingCNPlmnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "hPlmnId": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/PlmnId"
+            }
+          ]
+        },
+        "3gppPSDataOffStatus": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NetworkSlicingInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sNSSAI": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Snssai"
+            }
+          ]
+        }
+      }
+    },
+    "Snssai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sst": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "sd": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "PDUAddress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pduIPv4Address": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "pduIPv6AddresswithPrefix": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "pduAddressprefixlength": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "iPv4dynamicAddressFlag": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "iPv6dynamicPrefixFlag": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      }
+    },
+    "AuthorizedDefaultQos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Arp"
+            }
+          ]
+        },
+        "priorityLevel": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "averWindow": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "maxDataBurstVol": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "maxbrUl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "maxbrDl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "gbrUl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "gbrDl": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "qnc": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "5qi": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "SubscribedDefaultQos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/Arp"
+            }
+          ]
+        },
+        "priorityLevel": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "5qi": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "Ambr": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uplink": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "downlink": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "RANSecondaryRATUsageReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qosFlowsUsageReports": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QosFlowsUsageReport"
+              }
+            }
+          ]
+        },
+        "rANSecondaryRATType": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "NR",
+                "EUTRA",
+                "WLAN",
+                "VIRTUAL"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "QosFlowsUsageReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startTimestamp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "endTimestamp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "uplinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "downlinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "qFI": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      }
+    },
+    "RoamingQBCInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "multipleQFIcontainer": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/MultipleQFIcontainer"
+              }
+            }
+          ]
+        },
+        "roamingChargingProfile": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/RoamingChargingProfile"
+            }
+          ]
+        },
+        "uPFID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "MultipleQFIcontainer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triggers": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Trigger"
+              }
+            }
+          ]
+        },
+        "triggerTimestamp": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "time": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "totalVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "uplinkVolume": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "localSequenceNumber": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "qFIContainerInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/QFIContainerInformation"
+            }
+          ]
+        }
+      }
+    },
+    "QFIContainerInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reportTime": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "timeofFirstUsage": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "timeofLastUsage": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "qoSInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/QosData"
+            }
+          ]
+        },
+        "userLocationInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "$ref": "#/definitions/UserLocation"
+            }
+          ]
+        },
+        "uetimeZone": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "presenceReportingAreaInformation": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/PresenceInfo"
+              }
+            }
+          ]
+        },
+        "servingNetworkFunctionID": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ServingNetworkFunctionID"
+              }
+            }
+          ]
+        },
+        "3gppPSDataOffStatus": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            }
+          ]
+        },
+        "qFI": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "rATType": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "NR",
+                "EUTRA",
+                "WLAN",
+                "VIRTUAL"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "RoamingChargingProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triggers": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Trigger"
+              }
+            }
+          ]
+        },
+        "partialRecordMethod": {
+          "oneOf": [
+            {
+              "type": "null",
+              "title": "Not included"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "DEFAULT",
+                "INDIVIDUAL"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

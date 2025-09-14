@@ -1,0 +1,61 @@
+1.
+Employee-- id, name, salary
+ 
+List<List<Employee>> input
+ 
+print the name of the employee whose salary is >10k..2. Name should be in capital letters 3.. Name should be sorted
+
+input.stream().flatMap(emp->emp).filter(e->e.getSalary()>10000).map(emp -> emp.toUpperCase()).sorted(Comparator.comparing(Employee::getName)).collect(Collectors.toList());
+
+List<Employee> result = input.stream()
+    .flatMap(List::stream)
+    .filter(e -> e.getSalary() > 10000)
+    .map(e -> new Employee(e.getName().toUpperCase(), e.getSalary())) // assuming constructor
+    .sorted(Comparator.comparing(Employee::getName))
+    .collect(Collectors.toList());
+
+@RestController
+@ResuestMapping("/)
+ControllerClass{
+
+private Serviceclass serviceClass;
+
+public ResoponseEntity<> callService(){
+	return serviceClass.serviceMethod();
+}
+}
+
+@Service
+ServiceClass{
+ 
+ public ResponseEntity<> serviceMethod(){
+ //NullPointerExceptoion
+ 
+ }
+}
+
+@ControllerAdvice
+HandleGlobalException{
+
+@ExceptionHandlet(exception = NullPointerExceptoion.class)
+public  ResponseEntity<> returnCustomException(Exception ex){
+ResoponseEntity.body(new CustomException(ex.getMessage()));
+}
+
+}
+
+
+
+CustomException{
+String message;
+CustomException(){
+super(message);
+
+}
+}
+
+2. PathVariable vs RequestParam and their uses
+3. Idempotent methods in REST API
+4. Runnable vs Callable
+5. Future
+6. ConcurrentModificationException

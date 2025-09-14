@@ -1,0 +1,188 @@
+1. How you deploy microservices
+2. How ArgoCd deploy
+3. rownum and its use
+4. RANK and Dense RANK
+5. How can we recover failed records in Kafka
+Recovering failed records in **Apache Kafka** depends on how the failure occurred and how your system is designed. Here’s a breakdown of common failure scenarios and recovery strategies:
+
+---
+
+## 🧩 Common Failure Scenarios & Recovery Strategies
+
+### 1. **Consumer Failure (e.g., crash before processing)**
+#### 🔁 Recovery Strategy:
+- Kafka tracks offsets per consumer group.
+- If a consumer crashes before committing the offset, it will reprocess the message on restart.
+- Use **manual offset commits** to ensure messages are only marked as processed after successful handling.
+
+```java
+consumer.commitSync(); // after successful processing
+```
+
+---
+
+### 2. **Message Processing Failure (e.g., exception during processing)**
+#### 🔁 Recovery Strategy:
+- Retry logic in consumer code.
+- Move failed messages to a **Dead Letter Topic (DLT)** for later inspection or reprocessing.
+
+```java
+try {
+    process(record);
+} catch (Exception e) {
+    producer.send(new ProducerRecord<>("dead-letter-topic", record.key(), record.value()));
+}
+```
+
+---
+
+### 3. **Producer Failure (e.g., message not sent)**
+#### 🔁 Recovery Strategy:
+- Use **acks=all** and **retries** in producer config.
+- Enable **idempotence** to avoid duplicate messages.
+
+```java
+props.put("acks", "all");
+props.put("retries", 3);
+props.put("enable.idempotence", true);
+```
+
+---
+
+### 4. **Broker Failure**
+#### 🔁 Recovery Strategy:
+- Kafka replicates partitions across brokers.
+- If a broker fails, Kafka elects a new leader for the partition.
+- Ensure replication factor > 1 and ISR (in-sync replicas) are healthy.
+
+---
+
+### 5. **Data Loss or Corruption**
+#### 🔁 Recovery Strategy:
+- Restore from backup if available.
+- Use Kafka’s **log retention** and **compaction** settings wisely.
+- Consider using **Kafka Connect** with a persistent sink (e.g., database) for recovery.
+
+---
+
+## ✅ Best Practices for Recovery
+
+- Use **DLTs** for failed records.
+- Implement **retry queues** or exponential backoff.
+- Monitor **consumer lag** and **offsets**.
+- Use **Kafka Streams** or **Kafka Connect** with error handling.
+- Enable **idempotent producers** and **transactional writes** if needed.
+
+---
+
+Would you like a sample Java consumer with retry and dead-letter logic? Or are you using Kafka with Spring Boot or Kafka Streams?
+6. If there are 2 replicas in active env and 0 in passive env  , now for some reason active env is down, what automation we can do it bring 2 replicas in passive env.
+
+To automate failover using **ArgoCD and a script**, here's a complete solution that:
+
+- Monitors the **active environment**
+- Automatically updates the **passive environment's Git repo** to scale replicas
+- Lets **ArgoCD sync** the changes to Kubernetes
+
+---
+
+## ✅ Step-by-Step Automation Plan
+
+### 1. **GitOps Setup with ArgoCD**
+- You have two environments: `active` and `passive`
+- Each has its own deployment YAML in Git:
+  - `active/deployment.yaml` → replicas: 2
+  - `passive/deployment.yaml` → replicas: 0
+
+ArgoCD watches both folders and syncs them to respective clusters/namespaces.
+
+---
+
+### 2. **Automation Script (Bash or Python)**
+
+This script:
+- Checks if active replicas are down
+- Updates the passive deployment YAML to set replicas to 2
+- Commits and pushes the change to Git
+
+#### 🧾 `failover.sh`
+```bash
+#!/bin/bash
+
+# Config
+ACTIVE_NS="active"
+PASSIVE_DEPLOYMENT_FILE="passive/deployment.yaml"
+REPO_DIR="/path/to/your/gitops/repo"
+
+# Check active replicas
+active_replicas=$(kubectl get deployment my-app -n $ACTIVE_NS -o jsonpath='{.status.readyReplicas}')
+
+if [ "$active_replicas" == "0" ] || [ -z "$active_replicas" ]; then
+  echo "Active environment is down. Triggering failover..."
+
+  # Update passive deployment file
+  cd $REPO_DIR
+  sed -i 's/replicas: 0/replicas: 2/' $PASSIVE_DEPLOYMENT_FILE
+
+  # Git commit and push
+  git add $PASSIVE_DEPLOYMENT_FILE
+  git commit -m "Failover: scale passive to 2 replicas"
+  git push origin main
+
+  echo "Passive environment updated. ArgoCD will sync automatically."
+else
+  echo "Active environment is healthy. No action needed."
+fi
+```
+
+---
+
+### 3. **Schedule the Script**
+Use `cron` or a Kubernetes CronJob to run this script every 5 minutes.
+
+#### 🕒 Cron Example
+```bash
+*/5 * * * * /path/to/failover.sh >> /var/log/failover.log 2>&1
+```
+
+---
+
+### 4. **ArgoCD Sync**
+- ArgoCD detects the Git change and syncs the passive environment.
+- Passive now has 2 replicas running.
+
+---
+
+### ✅ Optional Enhancements
+- Use ArgoCD **Auto Sync** or **Webhook** for instant sync
+- Add Slack/email alerts
+- Use `yq` instead of `sed` for safer YAML editing
+
+---
+
+Would you like me to generate this as a downloadable `.zip` with:
+- Sample Git repo structure
+- Deployment YAMLs
+- Failover script?
+
+Or do you want the script in **Python** instead of Bash?
+7. Create a scheduler that reads from sftp server every 5 minutes.
+Timer ,TaskTimer
+8. What is jdbc template
+9. How can you handle transactions in jdbc
+10. Transactions in spring boot
+11. Handle distributed transactions
+12. Components of kafka and how kafka manages unique records and fallback
+
+🔁 1. Dead Letter Queue (DLQ)
+Failed messages are redirected to a separate Kafka topic.
+You can inspect and reprocess them later.
+Common in Kafka Connect and stream processing frameworks like Kafka Streams or Flink.
+🧠 2. Manual Offset Management
+Consumers can manually commit offsets only after successful processing.
+If a failure occurs, the consumer can re-read from the last committed offset.
+
+13. Join , left join
+14. GroupBy clause
+15. rerieve max employee salary from each department
+16. Internal working of kafka

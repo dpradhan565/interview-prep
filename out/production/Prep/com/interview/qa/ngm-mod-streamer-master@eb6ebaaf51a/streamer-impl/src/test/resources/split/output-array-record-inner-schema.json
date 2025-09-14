@@ -1,0 +1,61 @@
+{
+    "type": "record",
+    "namespace": "dev.vepo",
+    "name": "Person",
+    "doc": "Object representing a person",
+    "fields": [
+        {
+            "name": "name",
+            "type": "string"
+        },
+        {
+            "name": "surname",
+            "type": "string"
+        },
+        {
+            "name": "contact",
+            "type": [
+                "null",
+                {
+                    "type": "record",
+                    "name": "Contact",
+                    "fields": [
+                        {
+                            "name": "email",
+                            "type": [
+                                "null",
+                                "string"
+                            ]
+                        },
+                        {
+                            "name": "phones",
+                            "type": [
+                                "null",
+                                {
+                                    "type": "record",
+                                    "name": "Phone",
+                                    "fields": [
+                                        {
+                                            "name": "code",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ]
+                                        },
+                                        {
+                                            "name": "number",
+                                            "type": [
+                                                "null",
+                                                "string"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

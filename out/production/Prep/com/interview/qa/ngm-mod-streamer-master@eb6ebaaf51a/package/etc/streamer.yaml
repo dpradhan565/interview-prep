@@ -1,0 +1,53 @@
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-refOffers
+    refTableKey: offerId
+    enrichFields: offerId:refOffers:offerName:offerName
+    enrichSchema: /home/openet/enriched.avsc
+
+aggregation:
+    script: /home/openet/sample.js
+    selectKeys: f1
+    lastValueFields: f1,f2
+    sumFields: v1,v2
+    maxFields: s1:s1_max
+    minFields: s1:s1_min
+    aggregateSchema: /home/openet/aggregate.avsc
+    outputSchema: /home/openet/output.avsc
+    storeName: streams-aggregate-store
+    #timeWindow: 5m
+    #flushInactivity: 1m
+    sessionTimeout: 5m
+    startPredicate: r1 == 0
+    stopPredicate: r1 == 2
+    sequenceNumber: s1
+resequencing:
+    #script: /home/openet/sample.js
+    sortKeys: f1,s1
+    sortOrder: desc,asc
+    flushInactivity: 1m
+    storeName: streams-resequencing-store
+eventTime: t1
+#inputPayload: json
+#inputJsonSchema: /home/openet/input.json
+securityProtocol: ssl
+sslTruststoreLocation: /home/openet/kafka.client.truststore.jks
+sslTruststorePassword: password
+schemaRegistrySslTruststoreLocation: /home/openet/schema-registry.client.truststore.jks
+schemaRegistrySslTruststorePassword: password
+producerInterceptorClasses: com.openet.odf.interceptors.producerinterceptor.ReportProducerInterceptor
+producerAuditFields: "timestamp,partition,offset,topic,value"
+producerReportTopic: streams-report
+consumerInterceptorClasses: com.openet.odf.interceptors.consumerinterceptor.ReportConsumerInterceptor
+consumerAuditFields: "timestamp,partition,offset,topic,value"
+consumerReportTopic: streams-report
+cacheMaxBytesBuffering: 0
+commitIntervalMs: 30000
+numStreamThreads: 6
+compressionType: snappy

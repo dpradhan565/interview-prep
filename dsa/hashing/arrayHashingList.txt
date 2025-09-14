@@ -1,0 +1,10 @@
+### **Arrays and Hashing**
+1. Contains Duplicate
+2. Valid Anagram
+3. Two Sum
+4. Group Anagrams
+5. Longest Consecutive Sequence
+6. Maximum Subarray
+7. Next Permutation
+8. Maximum Product Subarray
+9. Majority Element

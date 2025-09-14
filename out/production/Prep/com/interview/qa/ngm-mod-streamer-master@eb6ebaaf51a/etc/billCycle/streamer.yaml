@@ -1,0 +1,61 @@
+bootstrapServers: kafka:9092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+topology:
+  - stage: Custom
+    config:
+      script: |
+        function onCustom(_stream) {
+            var Date = Java.type("java.util.Date");
+            var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
+            var parser = new SimpleDateFormat("yyyyMMddHHmmss");
+            return _stream.peek(function(_key, _value) { 
+                print("=======  BEFORE  ================");
+                var datetime = _value.get("datetime");
+                print("Date:     " + new Date());
+                print("CDR Date: " + parser.parse(datetime))
+                print("KEY:      " + _key);
+                print("VALUE:    " + _value);
+                print("=================================");
+            });
+        }
+
+  - stage: Aggregation
+    config:
+      outputSchema: /home/openet/output.avsc
+      aggregateSchema: /home/openet/output.avsc
+      selectKeys: subscriber_id
+      cycleEndDay: cycle_day
+      sumFields: used
+      firstValueFields: subscriber_id
+      lastValueFields: datetime
+      lateEventHandling: pastCycle
+      storeName: aggregation-store
+      script: /home/openet/hookpoints.js
+      
+  - stage: Custom
+    config:
+      script: |
+        function onCustom(_stream) {
+            var Date = Java.type("java.util.Date");
+            var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
+            var parser = new SimpleDateFormat("yyyyMMddHHmmss");
+
+            return _stream.peek(function(_key, _value) { 
+                print("=======  AFTER=  ================");
+                var datetime = _value.get("datetime");
+                print("Date:     " + new Date());
+                print("CDR Date: " + parser.parse(datetime))
+                print("KEY:      " + _key);
+                print("VALUE:    " + _value);
+                print("=================================");
+            });
+        }
+cacheMaxBytesBuffering: 0
+commitIntervalMs: 30000
+numStreamThreads: 6
+compressionType: snappy
+eventTime: datetime
+eventTimeFormat: yyyyMMddHHmmss

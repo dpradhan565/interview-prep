@@ -1,0 +1,50 @@
+{
+    "type": "record",
+    "name": "User",
+    "namespace": "com.avro.mapper",
+    "fields": [
+        {
+            "name": "subscriberId",
+            "type": "string"
+        },
+        {
+            "name": "sessionId",
+            "type": "string"
+        },
+        {
+            "name": "v1",
+            "type": "int"
+        },
+        {
+            "name": "v2",
+            "type": "long"
+        },
+        {
+            "name": "seq",
+            "type": "int"
+        },
+        {
+            "name": "split",
+            "type": [
+                "null",
+                {
+                    "type": "record",
+                    "name": "Data",
+                    "fields": [
+                        {
+                            "name": "data",
+                            "type": [
+                                "null",
+                                "string"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "date",
+            "type": "string"
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+streams-report,3
+streams-input-with-error,6
+left-topic,6
+right-error,3
+left-error,3
+correlation-state-store,3
+streams-complement-output,3

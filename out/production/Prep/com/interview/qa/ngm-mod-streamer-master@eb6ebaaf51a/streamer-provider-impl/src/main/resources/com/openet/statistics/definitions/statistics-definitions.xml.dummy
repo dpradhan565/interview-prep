@@ -1,0 +1,9 @@
+<Statistics>
+    <Statistic name="MyComponentStatistic">
+        <type value="Periodic Performance Measure"/>
+        <enabled value="true"/>
+        <collectionPeriod value="60"/>
+        <publishable value="true"/>
+        <description value="My performance statistic."/>
+    </Statistic>
+</Statistics>

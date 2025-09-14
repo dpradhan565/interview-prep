@@ -1,0 +1,3 @@
+FROM dependencies.openet.com:5000/confluentinc/cp-schema-registry:5.5.0
+
+COPY certs/ /etc/schema-registry/secrets/

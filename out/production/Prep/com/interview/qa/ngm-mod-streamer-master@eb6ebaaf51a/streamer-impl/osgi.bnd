@@ -1,0 +1,17 @@
+Export-Package: com.openet.odf.streamer.impl
+Import-Package: !javax.annotation,\
+                org.apache.kafka.common.security.plain, \
+                org.apache.kafka.common.security.scram, \
+                org.apache.kafka.common.security.oauthbearer, \
+                org.apache.kafka.common.security.oauthbearer.secured, \
+                org.apache.kafka.streams.processor.internals, \
+                org.apache.kafka.streams.processor.internals.assignment, \
+                io.confluent.kafka.serializers.subject, \
+                io.confluent.kafka.serializers.context, \
+                org.graalvm.polyglot.impl, \
+                com.oracle.truffle.polyglot, \
+                org.glassfish.jersey.server, \
+                io.confluent.kafka.streams.serdes.avro, \
+                com.openet.odf.interceptors.producerinterceptor, \
+                com.openet.odf.interceptors.consumerinterceptor, \
+                *

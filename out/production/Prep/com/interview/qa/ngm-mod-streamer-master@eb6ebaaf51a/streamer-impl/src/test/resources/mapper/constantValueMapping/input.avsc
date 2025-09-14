@@ -1,0 +1,50 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "Test",
+  "fields": [
+    {
+      "name": "topAddress",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+
+    {
+      "name": "nestedOne",
+      "type": {
+        "type": "record",
+        "name": "nestedOne",
+        "fields": [
+          {
+            "name": "nestedAddress1",
+            "type": [
+              "null",
+              "string"
+            ],
+            "default": null
+          },
+          {
+            "name": "nestedTwo",
+            "type": {
+              "type": "record",
+              "name": "nestedTwo",
+              "fields": [
+                {
+                  "name": "some",
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "default": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

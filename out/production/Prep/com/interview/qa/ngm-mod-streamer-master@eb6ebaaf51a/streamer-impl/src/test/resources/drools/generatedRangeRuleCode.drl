@@ -1,0 +1,21 @@
+package com.openet.drools.validation
+
+import com.openet.odf.streamer.impl.drools.RecordFact
+import com.openet.odf.streamer.impl.builtin.BuiltIn
+import com.openet.odf.streamer.impl.builtin.TimeManipulationBuiltIn
+import com.openet.odf.streamer.impl.drools.PredicateFact
+import java.util.Map
+import java.lang.Long
+
+dialect "mvel"
+
+rule "Range rule.3 0"
+    salience 0
+    dialect "mvel"
+when
+    $record : RecordFact( !(isGreaterThan(getField("account_balance"),"2") && isLessThan(getField("account_balance"),"8")) )
+then
+$record.addFailedRuleLabels("rule.3");
+$record.addCategory("testCategory");
+
+end

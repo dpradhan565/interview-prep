@@ -1,0 +1,23 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"refSubscribers",
+  "fields":[
+    {
+      "name":"subscriberId",
+      "type":"int"
+    },
+    {
+      "name":"offerId",
+      "type":"int"
+    },
+    {
+      "name":"status",
+      "type":"string"
+    },
+    {
+      "name":"eventTime",
+      "type":"int"
+    }
+  ]
+}

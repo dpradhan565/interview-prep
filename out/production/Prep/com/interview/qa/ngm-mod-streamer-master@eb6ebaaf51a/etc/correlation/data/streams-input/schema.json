@@ -1,0 +1,60 @@
+{
+    "namespace": "com.avro.mapper",
+    "type": "record",
+    "name": "User",
+    "fields": [
+        {
+            "name": "firstName",
+            "type": "string"
+        },
+        {
+            "name": "lastName",
+            "type": "string"
+        },
+        {
+            "name": "expectedResult",
+            "type": "string"
+        },
+        {
+            "name": "contact",
+            "type": {
+                "name": "contact",
+                "type": "record",
+                "fields": [
+                    {
+                        "name": "email",
+                        "type": "string"
+                    },
+                    {
+                        "name": "phone",
+                        "type": {
+                            "name": "phone",
+                            "type": "record",
+                            "fields": [
+                                {
+                                    "name": "personal",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "work",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "address",
+                        "type": {
+                            "type": "array",
+                            "items": "string"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "date",
+            "type": "string"
+        }
+    ]
+}

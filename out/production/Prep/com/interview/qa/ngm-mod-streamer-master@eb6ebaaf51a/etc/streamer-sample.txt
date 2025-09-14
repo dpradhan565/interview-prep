@@ -1,0 +1,172 @@
+#### Here are the different samples for streamer.yaml, which can be used need basis ####
+
+#### 1. Streamer : enrich one field
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-ref-offers
+    refTableKey: offerId
+    enrichFields: offerId:refOffers:offerName:offerName
+    enrichSchema: /home/openet/enriched.avsc
+    errorTopic: streams-errors
+    enrichStrategy: key
+
+#################################################
+
+#### 2. Streamer : enrich multiple fields from multiple ref tables
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers,refSubscribers
+    refTableTopic: streams-ref-offers,streams-ref-subscribers
+    refTableKey: offerId,subscriberId
+    enrichFields: offerId:refOffers:offerName:offerName,offerId:refOffers:renewalDate:renewalDate,subscriberId:refSubscribers:postcode:postcode
+    enrichSchema: /home/openet/enriched.avsc
+    errorTopic: streams-errors
+
+#################################################
+
+#### 3. Streamer : enrich field from the range of fields
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-ref-offers
+    refTableKey: offerId:offerId_start:offerId_end
+    enrichFields: offerId:refOffers:offerName:offerName
+    enrichSchema: /home/openet/enriched.avsc
+    enrichStrategy: range
+    errorTopic: streams-errors
+
+#################################################
+
+#### 4. Streamer : enrich field from the subset of range
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-ref-offers
+    refTableKey: offerId[:3]:offerId_start:offerId_end
+    enrichFields: offerId:refOffers:offerName:offerName
+    enrichSchema: /home/openet/enriched.avsc
+    enrichStrategy: range
+    errorTopic: streams-errors
+
+#################################################
+
+#### 5. Streamer : enrich field when enrichStrategy is 'key,range'
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refSubscribers|refNpaNxx
+    refTableTopic: streams-ref-subscribers|streams-ref-npa-nxx
+    refTableKey: imsi|npanxx_start:npanxx_end
+    enrichFields: imsi:refSubscribers:marketCode:marketCode|imsi:refNpaNxx:marketCode:marketCode
+    enrichSchema: /home/openet/enrichedimsi.avsc
+    errorTopic: streams-errors
+    enrichStrategy: key,range
+
+#################################################
+
+#### 6. Streamer : enrich field when enrichStrategy is 'range,key'
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refNpaNxx|refSubscribers
+    refTableTopic: streams-ref-npa-nxx|streams-ref-subscribers
+    refTableKey: npanxx_start:npanxx_end|imsi
+    enrichSchema: /home/openet/enrichedimsi.avsc
+    enrichFields: imsi:refNpaNxx:marketCode:marketCode|imsi:refSubscribers:marketCode:marketCode
+    errorTopic: streams-errors
+    enrichStrategy: range,key
+
+#################################################
+
+#### 7. Streamer : enrich field when enrichStrategy is 'keyRange'
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-ref-offers
+    refTableKey: offerId&offerStart:offerEnd
+    enrichSchema: /home/openet/enrichedKeyRange.avsc
+    enrichFields: offerId&offerTime:refOffers:offerName:offerName
+    errorTopic: streams-errors
+    enrichStrategy: keyRange
+
+#################################################
+
+#### 8. Streamer : enrich field when enrichStrategy is 'keyRange' having subset of range
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffers
+    refTableTopic: streams-ref-offers
+    refTableKey: offerId&offerStart:offerEnd
+    enrichSchema: /home/openet/enrichedKeyRange.avsc
+    enrichFields: offerId&offerTime[:6]:refOffers:offerName:offerName
+    errorTopic: streams-errors
+    enrichStrategy: keyRange
+
+#################################################
+
+#### 9. Streamer : enrich field when multiple enrichStrategies are provided. The maximum of 3 level is supported.
+
+bootstrapServers: kafka:29092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+stages: Enrichment
+enrichment:
+    refTableName: refOffersKey|refOffersRange|refOffersKeyRange
+    refTableTopic: streams-ref-offers-key|streams-ref-offers-range|streams-ref-offers-key-range
+    refTableKey: offerId|offerId:offerId_start:offerId_end|offerId&offerStart:offerEnd
+    enrichFields: offerId:refOffersKey:offerName:offerName|offerId:refOffersRange:offerName:offerName|offerId&offerTime:refOffersKeyRange:offerName:offerName
+    enrichSchema: /home/openet/enrichedKeyRange.avsc
+    errorTopic: streams-errors
+    enrichStrategy: key,range,keyRange
+
+#################################################
+

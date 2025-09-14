@@ -1,0 +1,8 @@
+{"triggerType":"QUOTA_THRESHOLD","triggerCategory":"null","literalValue":100}
+{"triggerType":"QHT","triggerCategory":"null","literalValue":101}
+{"triggerType":"FINAL","triggerCategory":"null","literalValue":102}
+{"triggerType":"QUOTA_EXHAUSTED","triggerCategory":"null","literalValue":103}
+{"triggerType":"VALIDITY_TIME","triggerCategory":"null","literalValue":104}
+{"triggerType":"OTHER_QUOTA_TYPE","triggerCategory":"null","literalValue":105}
+{"triggerType":"null","triggerCategory":"IMMEDIATE_REPORT","literalValue":300}
+{"triggerType":"null","triggerCategory":"DEFERRED_REPORT","literalValue":301}

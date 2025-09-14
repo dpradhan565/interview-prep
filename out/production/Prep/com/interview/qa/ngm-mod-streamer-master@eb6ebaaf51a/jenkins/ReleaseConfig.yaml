@@ -1,0 +1,6 @@
+# Set the release flag to true in order to indicate to the SBA release pipeline to release this repo during its next run. 
+# When the repo is released (manually or via the SBA release pipeline) the release flag is automatically set to false. 
+# More info can be found in the following developers guides:
+# https://bitbucket.openet.com/projects/EIT/repos/jenkins-integration-module/browse
+# https://bitbucket.openet.com/projects/SBP/repos/sba-pipeline/browse
+release: false

@@ -1,0 +1,79 @@
+{
+  "type": "record",
+  "name": "enrichment_enum_literal_value",
+  "fields": [
+    {
+      "name": "f1",
+      "type": "string"
+    },
+    {
+      "name": "f2",
+      "type": "double"
+    },
+    {
+      "name": "f3",
+      "type": "boolean"
+    },
+    {
+      "name": "f4",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "ConnectDefault",
+          "namespace": "io.confluent.connect.avro",
+          "fields": [
+            {
+              "name": "f4_1",
+              "type": "string"
+            },
+            {
+              "name": "f4_2",
+              "type": {
+                "type": "array",
+                "items": {
+                  "type": "record",
+                  "name": "ConnectDefault2",
+                  "fields": [
+                    {
+                      "name": "f4_2_1",
+                      "type": "string"
+                    },
+                    {
+                      "name": "f4_2_2",
+                      "type": {
+                        "type": "array",
+                        "items": {
+                          "type": "record",
+                          "name": "ConnectDefault3",
+                          "fields": [
+                            {
+                              "name": "enum1Text",
+                              "type": [
+                                "string",
+                                "int"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "f4_3",
+              "type": "long"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "f5",
+      "type": "int"
+    }
+  ],
+  "connect.name": "enrichment_enum_literal_value"
+}

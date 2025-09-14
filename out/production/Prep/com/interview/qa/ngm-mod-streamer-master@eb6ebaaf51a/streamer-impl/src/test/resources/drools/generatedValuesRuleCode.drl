@@ -1,0 +1,21 @@
+package com.openet.drools.validation
+
+import com.openet.odf.streamer.impl.drools.RecordFact
+import com.openet.odf.streamer.impl.builtin.BuiltIn
+import com.openet.odf.streamer.impl.builtin.TimeManipulationBuiltIn
+import com.openet.odf.streamer.impl.drools.PredicateFact
+import java.util.Map
+import java.lang.Long
+
+dialect "mvel"
+
+rule "AllowedValues rule.2 0"
+    salience 0
+    dialect "mvel"
+when
+    $record : RecordFact( !(getField("gender") memberOf ["M", "F"]) )
+then
+    $record.addFailedRuleLabels("rule.2");
+    $record.addCategory("testCategory");
+
+end

@@ -1,0 +1,21 @@
+package com.openet.drools.validation
+
+import com.openet.odf.streamer.impl.drools.RecordFact
+import com.openet.odf.streamer.impl.builtin.BuiltIn
+import com.openet.odf.streamer.impl.builtin.TimeManipulationBuiltIn
+import com.openet.odf.streamer.impl.drools.PredicateFact
+import java.util.Map
+import java.lang.Long
+
+dialect "mvel"
+
+rule "DateTimeFormat rule.5 0"
+    salience 0
+    dialect "mvel"
+when
+    $record : RecordFact( !(isMatchedDateTimeFormat(getField("start_date"), "yyyyMMddHHmmss")) )
+then
+    $record.addFailedRuleLabels("rule.5");
+    $record.addCategory("testCategory");
+
+end

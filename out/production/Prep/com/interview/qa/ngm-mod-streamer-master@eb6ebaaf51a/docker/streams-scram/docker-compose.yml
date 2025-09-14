@@ -1,0 +1,43 @@
+---
+version: '2'
+services:
+  create-topics:
+    image: dependencies.openet.com:5000/confluentinc/cp-enterprise-kafka:5.5.0
+    container_name: "create-topics"
+    command: |
+        bash -c 'echo Waiting for Zookeeper to be ready... && \
+                 cub zk-ready zookeeper-1:22181 120 && \
+                 cub zk-ready zookeeper-2:32181 120 && \
+                 cub zk-ready zookeeper-3:42181 120 && \
+                 kafka-topics --zookeeper zookeeper-1:22181 --create --if-not-exists --topic streams-input                          --partitions 10 --replication-factor 3 && \
+                 kafka-topics --zookeeper zookeeper-1:22181 --create --if-not-exists --topic streams-output                         --partitions 10 --replication-factor 3 && \
+                 kafka-topics --zookeeper zookeeper-1:22181 --create --if-not-exists --topic streams-resequencing-store-repartition --partitions 10 --replication-factor 3 && \
+                 kafka-topics --zookeeper zookeeper-1:22181 --create --if-not-exists --topic streams-aggregate-store-repartition    --partitions 10 --replication-factor 3'
+    environment:
+      KAFKA_BROKER_ID: ignored
+      KAFKA_ZOOKEEPER_CONNECT: ignored
+      KAFKA_OPTS: -Djava.security.auth.login.config=/etc/kafka/secrets/zookeeper_client_jaas.conf
+    volumes:
+      - ./create-topic-files/zookeeper_client_jaas.conf:/etc/kafka/secrets/zookeeper_client_jaas.conf
+
+  streams:
+    image: openet/ngm_streamer:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile-local
+    depends_on:
+      - create-topics
+    hostname: streams
+    container_name: streams
+    ports:
+      - '6666:6666'
+      - '6668:6668'
+      - '30090:30090'
+    environment:
+      - SBA_JMX_PORT=6668
+      - DEBUG_PORT=30090
+      #- DEBUG_SUSPEND=y
+networks:
+  default:
+    external:
+      name: kafka-cluster-network

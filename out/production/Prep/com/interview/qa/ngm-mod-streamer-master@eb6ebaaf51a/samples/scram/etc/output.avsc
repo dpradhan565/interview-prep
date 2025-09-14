@@ -1,0 +1,35 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"output",
+  "fields":[
+    {
+      "name":"f1",
+      "type":"string"
+    },
+    {
+      "name":"f2",
+      "type":"string"
+    },
+    {
+      "name":"v1",
+      "type":"int"
+    },
+    {
+      "name":"v2",
+      "type":"int"
+    },
+    {
+      "name":"s1_max",
+      "type":"int"
+    },
+    {
+      "name":"s1_min",
+      "type":"int"
+    },
+    {
+      "name":"b1",
+      "type":"string"
+    }
+  ]
+}

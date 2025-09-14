@@ -1,0 +1,43 @@
+{
+    "namespace": "com.avro.mapper",
+    "type": "record",
+    "name": "User",
+    "fields": [
+        {
+            "name": "name",
+            "type": "string"
+        },
+        {
+            "name": "familyName",
+            "type": "string"
+        },
+        {
+            "name": "age",
+            "type": "int"
+        },
+        {
+            "name": "amount",
+            "type": "double"
+        },
+        {
+            "name": "contact",
+            "type": [
+              "null",
+              {
+                  "type": "record",
+                  "name": "ContactInfo",
+                  "fields": [
+                    {
+                      "name": "email",
+                      "type": "string"
+                    },
+                    {
+                      "name": "phone",
+                      "type": "string"
+                    }
+                  ]
+              }
+            ]
+        }
+    ]
+}

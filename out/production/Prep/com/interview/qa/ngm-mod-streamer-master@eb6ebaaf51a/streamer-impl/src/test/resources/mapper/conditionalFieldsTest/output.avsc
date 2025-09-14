@@ -1,0 +1,57 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "TestOutput",
+  "fields": [
+    {
+      "name": "conditionalFieldResult1",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "outputNestedOne",
+      "type": {
+        "type": "record",
+        "name": "outputNestedOne",
+        "fields": [
+          {
+            "name": "conditionalFieldResult1",
+            "type": [
+              "null",
+              "int"
+            ],
+            "default": null
+          },
+          {
+            "name": "outputNestedTwo",
+            "type": {
+              "type": "record",
+              "name": "outputNestedTwo",
+              "fields": [
+                {
+                  "name": "conditionalFieldResult1",
+                  "type": [
+                    "null",
+                    "double"
+                  ],
+                  "default": null
+                },
+                {
+                  "name": "conditionalFieldResult2",
+                  "type": [
+                    "null",
+                    "double"
+                  ],
+                  "default": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+bootstrapServers: kafka:9092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+    #- streams-input-with-error
+outputTopic: streams-output
+topology:
+  - stage: Correlation
+    config:
+      script: /home/openet/correlation.js
+      # <pref>-<env prefix>-topic-<suffix>
+      #storeName: <app id>-<stage name>-<suffix>
+      ## TODO: Make storeName optional
+      storeName: correlation-state-store
+      ## TODO: Use one schema for all outputs
+      complementTopic: streams-complement-output
+      #correlationType: ALL_RECORDS
+      #correlationType: ONLY_MATCH
+      #correlationType: NO_MATCH
+      #correlationType: ALL_IN_LEFT
+      #correlationType: ALL_IN_RIGHT
+      correlationType: ONLY_IN_LEFT
+      #correlationType: ONLY_IN_RIGHT
+      timeWindow: 2m
+      left:
+        source: left-topic
+        selectKeys: firstName, lastName
+        errorTopic: left-error
+      right:
+        selectKeys: firstName, lastName
+        errorTopic: right-error
+cacheMaxBytesBuffering: 0
+commitIntervalMs: 30000
+numStreamThreads: 6
+compressionType: snappy

@@ -1,0 +1,25 @@
+---
+version: '2'
+services:
+  streams:
+    image: openet/ngm_streamer:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile-local
+    hostname: streams
+    privileged: true
+    container_name: streams
+    ports:
+      - '6666:6666'
+      - '6668:6668'
+      - '8880:8880'
+      - '30090:30090'
+    environment:
+      - EXTRA_JAVA_OPTS=-XX:+PreserveFramePointer -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints
+      - SBA_JMX_PORT=6668
+      - DEBUG_PORT=30090
+      #- DEBUG_SUSPEND=y
+networks:
+  default:
+    external:
+      name: kafka_default

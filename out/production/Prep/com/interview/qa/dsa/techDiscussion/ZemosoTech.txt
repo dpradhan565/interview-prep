@@ -1,0 +1,317 @@
+1. Internal Working of Hashmap
+The **internal working of `HashMap`** in Java is a classic example of how hashing and data structures like arrays and linked lists (or trees) are used to implement efficient key-value storage. Here's a breakdown of how it works under the hood:
+
+---
+
+### 🔧 1. **Basic Structure**
+A `HashMap` is essentially an **array of buckets**, where each bucket is a **linked list** (or a **balanced tree** in some cases).
+
+```java
+transient Node<K,V>[] table;
+```
+
+Each `Node` contains:
+- `key`
+- `value`
+- `hash` (precomputed hash of the key)
+- `next` (reference to the next node in the bucket)
+
+---
+
+### ⚙️ 2. **Hashing Mechanism**
+When you call `put(key, value)`:
+1. The key’s `hashCode()` is computed.
+2. A **hash function** is applied to spread the hash uniformly.
+3. The index in the array is calculated using:
+   ```java
+   index = (n - 1) & hash
+   ```
+   where `n` is the length of the array.
+
+---
+
+### 📥 3. **Handling Collisions**
+If two keys hash to the same index:
+- Java uses a **linked list** to store multiple entries in the same bucket.
+- If the number of entries in a bucket exceeds a threshold (default is 8), and the array size is at least 64, the list is converted into a **Red-Black Tree** for faster lookups.
+
+---
+
+### 🔄 4. **Resizing**
+When the number of entries exceeds the **load factor threshold** (default is 0.75), the array is **resized** (doubled in size), and all entries are **rehashed** and redistributed.
+
+---
+
+### 🔍 5. **Retrieval (`get(key)`)**
+1. Compute the hash and index.
+2. Traverse the bucket (linked list or tree) at that index.
+3. Use `equals()` to find the correct key.
+
+---
+
+### 🧠 Example
+```java
+Map<String, String> map = new HashMap<>();
+map.put("name", "Dhaneshwar");
+map.get("name"); // Uses hashCode and equals to retrieve the value
+```
+
+---
+
+### 🛡️ Thread Safety
+`HashMap` is **not thread-safe**. For concurrent access:
+- Use `Collections.synchronizedMap(new HashMap<>())`
+- Or use `ConcurrentHashMap` for better performance in multithreaded environments.
+
+2.Hashtable, Collections.synchronizedMap(new HashMap<>()), and ConcurrentHashMap
+
+
+### 🔍 1. **Thread Safety**
+
+| Feature | `Hashtable` | `Collections.synchronizedMap` | `ConcurrentHashMap` |
+|--------|-------------|-------------------------------|----------------------|
+| Thread-safe | ✅ Yes | ✅ Yes | ✅ Yes |
+| Lock granularity | Entire map | Entire map | Bucket-level (fine-grained) |
+| Read operations | Synchronized | Synchronized | Non-blocking (mostly) |
+| Write operations | Synchronized | Synchronized | Concurrent (partial locking) |
+
+---
+
+### ⚙️ 2. **Performance**
+
+- **`Hashtable`** and **`synchronizedMap`** suffer from **contention** under high concurrency due to **global locking**.
+- **`ConcurrentHashMap`** is **highly scalable** and performs better in multi-threaded environments due to **lock striping** and **non-blocking reads**.
+
+---
+
+### 🧠 3. **Null Handling**
+
+| Feature | `Hashtable` | `synchronizedMap` | `ConcurrentHashMap` |
+|--------|--------------|-------------------|----------------------|
+| `null` keys | ❌ Not allowed | ✅ Allowed | ❌ Not allowed |
+| `null` values | ❌ Not allowed | ✅ Allowed | ❌ Not allowed |
+
+---
+
+### 🧪 4. **Use Cases**
+
+- ✅ **`Hashtable`**: Legacy code; avoid in new development.
+- ✅ **`Collections.synchronizedMap`**: Quick fix for thread safety when using `HashMap`.
+- ✅ **`ConcurrentHashMap`**: Best choice for **high-concurrency** scenarios.
+
+---
+
+### 🧵 5. **Example Code**
+
+```java
+// Hashtable
+Map<String, String> hashtable = new Hashtable<>();
+
+// SynchronizedMap
+Map<String, String> syncMap = Collections.synchronizedMap(new HashMap<>());
+
+// ConcurrentHashMap
+Map<String, String> concurrentMap = new ConcurrentHashMap<>();
+```
+
+---
+
+### ✅ Summary Recommendation
+
+| Scenario | Best Choice |
+|----------|-------------|
+| Legacy compatibility | `Hashtable` |
+| Simple thread-safe wrapper | `Collections.synchronizedMap` |
+| High-performance concurrent access | `ConcurrentHashMap` |
+
+
+
+How make a **bean thread-safe** in Java (typically in the context of Spring or other Java EE frameworks)?
+ To make a bean thread safe we need to ensure that **concurrent access** to the bean does not lead to **inconsistent state or race conditions**. 
+ Here are several strategies depending on the bean's scope and usage:
+
+### 🔒 1. **Use Stateless Beans**
+If your bean doesn't maintain any mutable state (i.e., it's stateless), it's inherently thread-safe.
+
+```java
+@Component
+public class MyStatelessService {
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+```
+
+---
+
+### 🧵 2. **Use `@Scope("prototype")` for Stateful Beans**
+If your bean holds state, consider using **prototype scope** so that each thread/request gets a new instance.
+
+```java
+@Component
+@Scope("prototype")
+public class MyStatefulBean {
+    private int counter = 0;
+
+    public void increment() {
+        counter++;
+    }
+}
+```
+
+---
+
+### 🧰 3. **Synchronize Access to Shared State**
+If you must use shared mutable state, use synchronization or thread-safe data structures.
+
+```java
+@Component
+public class MySynchronizedBean {
+    private int counter = 0;
+
+    public synchronized void increment() {
+        counter++;
+    }
+
+    public synchronized int getCounter() {
+        return counter;
+    }
+}
+```
+
+---
+
+### 🧱 4. **Use Thread-Safe Collections**
+Use classes from `java.util.concurrent`, like `ConcurrentHashMap`, `CopyOnWriteArrayList`, etc.
+
+```java
+@Component
+public class MyConcurrentBean {
+    private final Map<String, String> cache = new ConcurrentHashMap<>();
+
+    public void put(String key, String value) {
+        cache.put(key, value);
+    }
+
+    public String get(String key) {
+        return cache.get(key);
+    }
+}
+```
+
+---
+
+### 🧼 5. **Avoid Field Injection for Mutable State**
+Avoid storing request-specific or user-specific data in fields of singleton beans.
+
+---
+
+### 🧪 6. **Use `@ThreadScope` or Request Scope (Spring Web)**
+For web applications, use `@Scope("request")` or `@Scope("session")` if the bean should be tied to a specific request or session.
+
+.Comparison between IoC Container, BeanFactory, and ApplicationContext in the Spring Framework:
+
+
+### 🌱 1. **IoC Container (Inversion of Control Container)**
+
+- **Definition**: A **generic term** for the mechanism that manages the lifecycle and dependencies of beans.
+- **Role**: It **inverts control** of object creation and wiring from the application code to the container.
+- **Implementations**: 
+  - `BeanFactory`
+  - `ApplicationContext`
+
+So, **`BeanFactory` and `ApplicationContext` are both types of IoC containers**.
+
+---
+
+### 🧱 2. **BeanFactory**
+
+- **Interface**: `org.springframework.beans.factory.BeanFactory`
+- **Lightweight** and **lazy-loading** container.
+- **Beans are created only when requested** (`getBean()`).
+- Suitable for **memory-constrained environments** (e.g., mobile or embedded systems).
+- **No support** for:
+  - Internationalization
+  - Event propagation
+  - Annotation-based configuration scanning
+  - AOP integration
+
+✅ **Use Case**: When you need a minimal container with no advanced features.
+
+---
+
+### 🏢 3. **ApplicationContext**
+
+- **Interface**: `org.springframework.context.ApplicationContext`
+- **Advanced IoC container** built on top of `BeanFactory`.
+- **Eager loading**: Beans are created at startup (by default).
+- Provides:
+  - Internationalization (`MessageSource`)
+  - Event propagation (`ApplicationEventPublisher`)
+  - AOP integration
+  - Annotation-based configuration scanning
+  - Environment abstraction
+
+✅ **Use Case**: Recommended for **most enterprise applications**.
+
+---
+
+### 📊 Summary Table
+
+| Feature                        | `BeanFactory`                  | `ApplicationContext`              |
+|-------------------------------|--------------------------------|-----------------------------------|
+| Type                          | IoC Container                  | IoC Container                     |
+| Bean Initialization           | Lazy                           | Eager (by default)                |
+| Event Handling                | ❌ Not supported               | ✅ Supported                      |
+| Internationalization          | ❌ Not supported               | ✅ Supported                      |
+| AOP Integration               | ❌ Manual                      | ✅ Automatic                      |
+| Annotation Scanning           | ❌ Not supported               | ✅ Supported                      |
+| Environment Abstraction       | ❌ Not supported               | ✅ Supported                      |
+| Use Case                      | Lightweight apps               | Full-featured enterprise apps     |
+
+.LazyInitializationException in Hibernate 
+when you try to access a lazily-loaded association outside of an active Hibernate session.
+
+### 🧨 **When It Happens**
+
+This typically occurs when:
+1. You fetch an entity with a **lazy-loaded association** (e.g., a `@OneToMany` or `@ManyToOne` relationship).
+2. The **Hibernate session is closed** (e.g., after a transaction or outside the DAO/service layer).
+3. You then try to access the lazy field (e.g., a collection or proxy object).
+
+---
+
+### 🧪 **Example Scenario**
+
+```java
+@Transactional
+public User getUser(Long id) {
+    return entityManager.find(User.class, id); // Lazy associations not initialized yet
+}
+
+// Later in controller (outside transaction/session)
+User user = userService.getUser(1L);
+List<Order> orders = user.getOrders(); // ❌ LazyInitializationException here
+```
+
+---
+
+### 🛠️ **How to Fix It**
+
+1. **Use `@Transactional`** at the service layer to keep the session open:
+   ```java
+   @Transactional
+   public User getUserWithOrders(Long id) {
+       User user = userRepository.findById(id).get();
+       user.getOrders().size(); // Force initialization
+       return user;
+   }
+   ```
+
+2. **Use `JOIN FETCH` in JPQL/HQL**:
+   ```java
+   @Query("SELECT u FROM User u JOIN FETCH u.orders WHERE u.id = :id")
+   User findUserWithOrders(@Param("id") Long id);
+   ```
+
+.@Controller vs @Service vs @userRepository

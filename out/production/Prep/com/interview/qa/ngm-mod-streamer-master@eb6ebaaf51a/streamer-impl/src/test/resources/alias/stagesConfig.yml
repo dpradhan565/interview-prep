@@ -1,0 +1,21 @@
+bootstrapServers: localhost:9092
+schemaRegistryUrl: http://odfhost1:8081
+inputTopics:
+  - streams-output
+outputTopic: streams-input
+appId: ngm_streamer_APP
+stages: "Custom,Reprocess"
+enableMetadata: true
+outputPayload: JSON
+topology:
+  - stage: Deduplication
+    alias: Deduplication_alias
+    config:
+      storeName: storeName
+      windowSize: "1m"
+  - stage: Resequencing
+    alias: Resequencing_alias
+    config:
+      storeName: streams-input
+      sortKeys: sortKeys
+      flushInterval: "1m"

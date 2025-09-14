@@ -1,0 +1,18 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "subscriber_id": {
+            "type": "string"
+        },
+        "used": {
+            "type": "integer"
+        },
+        "cycle_day": {
+            "type": "string"
+        },
+        "datetime": {
+            "type": "string"
+        }
+    }
+}

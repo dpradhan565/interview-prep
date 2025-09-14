@@ -1,0 +1,19 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"trigger",
+  "fields":[
+    {
+      "name":"triggerType",
+      "type":"string"
+    },
+    {
+      "name":"triggerCategory",
+      "type":"string"
+    },
+    {
+      "name":"literalValue",
+      "type":"int"
+    }
+  ]
+}

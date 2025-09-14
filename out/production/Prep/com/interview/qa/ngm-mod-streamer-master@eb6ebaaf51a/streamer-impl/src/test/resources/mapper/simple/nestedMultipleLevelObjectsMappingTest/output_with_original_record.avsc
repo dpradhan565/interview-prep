@@ -1,0 +1,92 @@
+{
+  "type" : "record",
+  "name" : "OutputUser",
+  "namespace" : "com.avro.mapper",
+  "fields" : [ {
+    "name" : "person",
+    "type" : {
+      "type" : "map",
+      "values" : "string"
+    }
+  }, {
+    "name" : "contactInfo",
+    "type" : {
+      "type" : "record",
+      "name" : "contactInfo",
+      "fields" : [ {
+        "name" : "emailAddress",
+        "type" : "string"
+      }, {
+        "name" : "workPhoneNumber",
+        "type" : "string"
+      }, {
+        "name" : "personalPhoneNumber",
+        "type" : "string"
+      } ]
+    }
+  }, {
+    "name" : "address",
+    "type" : {
+      "type" : "record",
+      "name" : "address",
+      "fields" : [ {
+        "name" : "streetName",
+        "type" : "string"
+      }, {
+        "name" : "city",
+        "type" : "string"
+      } ]
+    }
+  }, {
+    "name" : "timestamp",
+    "type" : "long"
+  }, {
+    "name" : "_originalRecord",
+    "type" : {
+      "type" : "record",
+      "name" : "Test",
+      "fields" : [ {
+        "name" : "firstName",
+        "type" : [ "string", "null" ]
+      }, {
+        "name" : "lastName",
+        "type" : [ "string", "null" ]
+      }, {
+        "name" : "age",
+        "type" : [ "int", "null" ]
+      }, {
+        "name" : "contact",
+        "type" : [ {
+          "type" : "record",
+          "name" : "contact",
+          "fields" : [ {
+            "name" : "email",
+            "type" : "string"
+          }, {
+            "name" : "phone",
+            "type" : {
+              "type" : "record",
+              "name" : "phone",
+              "fields" : [ {
+                "name" : "personal",
+                "type" : "string"
+              }, {
+                "name" : "work",
+                "type" : "string"
+              } ]
+            }
+          }, {
+            "name" : "address",
+            "type" : {
+              "type" : "array",
+              "items" : "string"
+            }
+          } ]
+        }, "null" ]
+      }, {
+        "name" : "date",
+        "type" : [ "string", "null" ]
+      } ]
+    }
+  } ]
+}

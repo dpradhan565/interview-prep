@@ -1,0 +1,88 @@
+{
+  "type": "record",
+  "name": "enrichment_enum_literal_value",
+  "fields": [
+    {
+      "name": "f1",
+      "type": "string"
+    },
+    {
+      "name": "f2",
+      "type": "double"
+    },
+    {
+      "name": "f3",
+      "type": "boolean"
+    },
+    {
+      "name": "f4",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "F4",
+          "fields": [
+            {
+              "name": "f4_1",
+              "type": "string"
+            },
+            {
+              "name": "f4_2",
+              "type": {
+                "type": "array",
+                "items": {
+                  "type": "record",
+                  "name": "F4_2",
+                  "fields": [
+                    {
+                      "name": "f4_2_1",
+                      "type": "string"
+                    },
+                    {
+                      "name": "f4_2_2",
+                      "type": {
+                        "type": "array",
+                        "items": {
+                          "type": "record",
+                          "name": "F4_2_2",
+                          "fields": [
+                            {
+                              "name": "enum1Text",
+                              "type": {
+                                "type": "enum",
+                                "name": "enum1Text",
+                                "symbols": [
+                                  "ENUM_HUNDRED_ONE",
+                                  "ENUM_HUNDRED_TWO",
+                                  "ENUM_HUNDRED_THREE",
+                                  "ENUM_HUNDRED_FOUR",
+                                  "ENUM_HUNDRED_FIVE",
+                                  "ENUM_HUNDRED_SIX",
+                                  "ENUM_HUNDRED_SEVEN",
+                                  "ENUM_HUNDRED_EIGHT",
+                                  "ENUM_HUNDRED_NINE"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "f4_3",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "f5",
+      "type": "int"
+    }
+  ]
+}

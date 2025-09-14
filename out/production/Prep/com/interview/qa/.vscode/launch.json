@@ -1,0 +1,293 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "SingleLinkedList",
+            "request": "launch",
+            "mainClass": "SingleLinkedList",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "LinkedListImpl",
+            "request": "launch",
+            "mainClass": "LinkedListImpl",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "RotateAnArrayByKPosition",
+            "request": "launch",
+            "mainClass": "RotateAnArrayByKPosition",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "MoveAllZeroesToEnd",
+            "request": "launch",
+            "mainClass": "MoveAllZeroesToEnd",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "BuySellStock",
+            "request": "launch",
+            "mainClass": "BuySellStock",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "MergeTwoSortedArrays",
+            "request": "launch",
+            "mainClass": "MergeTwoSortedArrays",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "MaxInEachSubarrayK",
+            "request": "launch",
+            "mainClass": "MaxInEachSubarrayK",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "InsertAtHead",
+            "request": "launch",
+            "mainClass": "InsertAtHead",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "ThreeSum",
+            "request": "launch",
+            "mainClass": "ThreeSum",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "StreamExample",
+            "request": "launch",
+            "mainClass": "StreamExample",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "Immutable",
+            "request": "launch",
+            "mainClass": "Immutable",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "Printer",
+            "request": "launch",
+            "mainClass": "Printer",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "BiPartiteDFS",
+            "request": "launch",
+            "mainClass": "BiPartiteDFS",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "BiPartiteBFS",
+            "request": "launch",
+            "mainClass": "BiPartiteBFS",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NumberOfDistinctIslands",
+            "request": "launch",
+            "mainClass": "NumberOfDistinctIslands",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "DetectCycleInGraphDFS",
+            "request": "launch",
+            "mainClass": "DetectCycleInGraphDFS",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "DetectCycleInGraphBFS",
+            "request": "launch",
+            "mainClass": "DetectCycleInGraphBFS",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NumberOfIslands",
+            "request": "launch",
+            "mainClass": "NumberOfIslands",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NumberOfProvinces",
+            "request": "launch",
+            "mainClass": "NumberOfProvinces",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "DepthFirstSearch",
+            "request": "launch",
+            "mainClass": "DepthFirstSearch",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "BreadthFirstSearch",
+            "request": "launch",
+            "mainClass": "BreadthFirstSearch",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "GraphAdjacencyList",
+            "request": "launch",
+            "mainClass": "GraphAdjacencyList",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "GraphAdjacencyMatrix",
+            "request": "launch",
+            "mainClass": "GraphAdjacencyMatrix",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "MaxRectangleOfBinary",
+            "request": "launch",
+            "mainClass": "MaxRectangleOfBinary",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "MaximumAreaHistogram",
+            "request": "launch",
+            "mainClass": "MaximumAreaHistogram",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "StockSpan",
+            "request": "launch",
+            "mainClass": "StockSpan",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NextSmallerToLeft",
+            "request": "launch",
+            "mainClass": "NextSmallerToLeft",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NextGreaterToLeft",
+            "request": "launch",
+            "mainClass": "NextGreaterToLeft",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NextGreaterToRight",
+            "request": "launch",
+            "mainClass": "NextGreaterToRight",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "KClosestPointsFromCentre",
+            "request": "launch",
+            "mainClass": "KClosestPointsFromCentre",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "Permutations",
+            "request": "launch",
+            "mainClass": "Permutations",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NQueen",
+            "request": "launch",
+            "mainClass": "NQueen",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "PallindromePartitioning",
+            "request": "launch",
+            "mainClass": "PallindromePartitioning",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "MaximumSwap",
+            "request": "launch",
+            "mainClass": "MaximumSwap",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "RatInAMaze",
+            "request": "launch",
+            "mainClass": "RatInAMaze",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "NDigitNoWithIncreaingDigit",
+            "request": "launch",
+            "mainClass": "NDigitNoWithIncreaingDigit",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "Solution",
+            "request": "launch",
+            "mainClass": "Solution",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "LargestNumberInKSwap",
+            "request": "launch",
+            "mainClass": "LargestNumberInKSwap",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "PrintSubsets",
+            "request": "launch",
+            "mainClass": "PrintSubsets",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "SortAnArray",
+            "request": "launch",
+            "mainClass": "SortAnArray",
+            "projectName": ""
+        },
+        {
+            "type": "jdk",
+            "request": "launch",
+            "name": "Launch Java App"
+        }
+    ]
+}

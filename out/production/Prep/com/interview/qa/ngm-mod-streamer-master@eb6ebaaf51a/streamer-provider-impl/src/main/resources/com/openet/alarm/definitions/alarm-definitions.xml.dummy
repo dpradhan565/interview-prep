@@ -1,0 +1,28 @@
+
+<AlarmDefinitions>
+    <ComponentAlarmDefinitions componentType="streamer">
+
+        <AlarmDefinition
+            specificProblem="AM_DUMMY_UNDEFINED_ALARM_RECEIVED"
+            eventType="PROCESSING_ERROR_ALARM"
+            probableCause="SOFTWARE_PROGRAM_ERROR"
+            perceivedSeverity="MAJOR"
+            nature="NON_CLEARABLE"
+            alarmDescription="An unknown alarm has been received." />
+
+        <AlarmDefinition
+            specificProblem="AM_DUMMY_RECEIVE_BUFFER_FULL"
+            eventType="PROCESSING_ERROR_ALARM"
+            probableCause="QUEUE_SIZE_EXCEEDED"
+            perceivedSeverity="CRITICAL"
+            nature="CLEARABLE"
+            alarmDescription="Alarm Manager's receive buffer is full.">
+
+            <Documentation>
+                <AdditionalNotes>
+                    This alarm will be cleared when the buffer falls below a certain threshold size.
+                </AdditionalNotes>
+            </Documentation>
+        </AlarmDefinition>
+        </ComponentAlarmDefinitions>
+</AlarmDefinitions>

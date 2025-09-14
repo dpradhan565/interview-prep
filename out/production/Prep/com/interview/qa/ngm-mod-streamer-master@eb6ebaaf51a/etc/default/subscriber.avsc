@@ -1,0 +1,31 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"subscriber",
+  "fields":[
+    {
+      "name":"subscriberId",
+      "type":"long"
+    },
+    {
+      "name":"imsi",
+      "type":"long"
+    },
+    {
+      "name":"marketCode",
+      "type":"string"
+    },
+    {
+      "name":"postcode",
+      "type":"long"
+    },
+    {
+      "name":"contract",
+      "type":"string"
+    },
+    {
+      "name":"eventTime",
+      "type":"long"
+    }
+  ]
+}

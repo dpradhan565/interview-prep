@@ -1,0 +1,71 @@
+{
+  "type": "record",
+  "name": "User",
+  "namespace": "com.avro.mapper",
+  "fields": [
+    {
+      "name": "date",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "Date",
+          "fields": [
+            {
+              "name": "seconds",
+              "type": "string"
+            },
+            {
+              "name": "timezoneHandle",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "localtime",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "LocalTime",
+          "fields": [
+            {
+              "name": "seconds",
+              "type": "string"
+            },
+            {
+              "name": "timezoneHandle",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "localmktime",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "LocalMkTime",
+          "fields": [
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "timezoneHandle",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

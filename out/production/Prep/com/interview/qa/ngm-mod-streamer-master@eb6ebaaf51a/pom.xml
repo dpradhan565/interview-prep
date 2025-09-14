@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <artifactId>component-generation-parent</artifactId>
+        <groupId>com.openet.sba.core.component.generation</groupId>
+        <version>9.8.1</version>
+    </parent>
+
+    <groupId>com.openet.odf</groupId>
+    <artifactId>streamer</artifactId>
+    <name>streamer</name>
+    <version>3.6.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <licenses>
+        <license>
+            <name>Openet License</name>
+        </license>
+    </licenses>
+    <organization>
+        <name>Openet</name>
+        <url>https://openet.com</url>
+    </organization>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <minium.maven.version>3.3.3</minium.maven.version>
+        <!-- [WARN] Parent POM uses old Guava -->
+        <guava.version>33.1.0-jre</guava.version>
+
+        <confluent.version>7.5.3</confluent.version>
+        <kafka.version>3.9.0</kafka.version>
+        <jackson.version>2.17.0</jackson.version>
+
+        <vertx.osgi.bom.version>4.4.4-005</vertx.osgi.bom.version>
+        <netty.version>4.1.118.Final</netty.version>
+        <rxjava.version>2.2.0</rxjava.version>
+        <reactivestreams.version>1.0.2</reactivestreams.version>
+        <jetty.version>9.4.41.v20210516</jetty.version>
+        <jersey.version>2.45</jersey.version>
+        <snappy.version>1.1.10.7</snappy.version>
+
+        <!--jetty.version>9.4.54.v20240208</jetty.version-->
+        <!--
+            EE 9 Release 3.0.X:  https://github.com/eclipse-ee4j/jersey/issues/5406#issuecomment-1707129755
+            Compatible with JDK8
+        -->
+        <!--jersey.version>2.42</jersey.version-->
+        <apache.httpclient.version>4.5.6</apache.httpclient.version>
+
+        <!-- Core plugin versions -->
+        <maven.enforcer.plugin.version>3.0.0-M2</maven.enforcer.plugin.version>
+        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+        <maven.surefire.plugin.version>3.0.0-M3</maven.surefire.plugin.version>
+        <maven.failsafe.plugin.version>3.0.0-M3</maven.failsafe.plugin.version>
+        <maven.source.plugin.version>3.1.0</maven.source.plugin.version>
+        <maven.bundle.plugin.version>4.1.0</maven.bundle.plugin.version>
+        <maven.javadoc.plugin.version>2.10.3</maven.javadoc.plugin.version>
+        <build.helper.maven.plugin.version>3.0.0</build.helper.maven.plugin.version>
+
+        <!-- OSGi versions -->
+        <osgi.version>6.0.0</osgi.version>
+        <osgi.cmpn.version>6.0.0</osgi.cmpn.version>
+
+        <!-- Provider generators, annotations and lombok. All used at build
+            time. -->
+        <provider.generator.plugin.version>9.3.0</provider.generator.plugin.version>
+        <provider.annotations.version>3.1.1</provider.annotations.version>
+        <lombok.version>1.18.24</lombok.version>
+
+        <!-- Components API that contains framework logic for stages and
+            hookpoints -->
+        <sba.components.api.version>9.1.1</sba.components.api.version>
+
+        <!-- Flow context passed to stages and hookpoints API's -->
+        <flow.context.api.version>2.5.1</flow.context.api.version>
+
+        <!-- API's delivered by the SBA core platform -->
+        <slf4j.api.version>1.7.26</slf4j.api.version>
+        <logging.api.version>6.2.0</logging.api.version>
+        <statistics.api.version>4.3.1</statistics.api.version>
+        <statistic.definitions.registration.api.version>1.0.0</statistic.definitions.registration.api.version>
+        <alarm.api.version>4.0.3</alarm.api.version>
+        <alarm.definitions.api.version>1.0.1</alarm.definitions.api.version>
+        <sba.alarms.interface.provider.api.version>1.0.0</sba.alarms.interface.provider.api.version>
+        <deployment.config.api.version>1.1.0</deployment.config.api.version>
+        <application.initializer.api.version>1.3.1</application.initializer.api.version>
+
+        <!-- ODF libraries -->        
+        <thirdparty.version>3.2.0</thirdparty.version>
+        <ngm.common.version>3.5.8</ngm.common.version>
+        <cqengine.version>3.6.0</cqengine.version>
+
+        <!-- Drools libraries -->
+        <drools.version>7.73.0.Final</drools.version>
+        <antlr-runtime.version>3.5.3</antlr-runtime.version>
+
+        <!-- Testing and code coverage versions -->
+        <junit.version>5.11.4</junit.version>
+        <testcontainers.version>1.19.7</testcontainers.version>
+
+        <!-- mockito.version>2.4.0</mockito.version -->
+        <mockito.version>4.8.0</mockito.version>
+        <jacoco.plugin.version>0.8.11</jacoco.plugin.version>
+        <maven.source.plugin.version>3.0.1</maven.source.plugin.version>
+        <awaitutility.version>4.2.0</awaitutility.version>
+
+        <!-- docker dependencies -->
+        <dependencies.openet.docker.registry>dependencies.openet.com:5000</dependencies.openet.docker.registry>
+        <testcontainers.ryuk.version>0.7.0</testcontainers.ryuk.version>
+        <testcontainers.ryuk.image>testcontainers/ryuk:${testcontainers.ryuk.version}</testcontainers.ryuk.image>
+        <openet.ryuk.image>${dependencies.openet.docker.registry}/${testcontainers.ryuk.image}</openet.ryuk.image>
+        <testcontainers.confluent.version>7.5.3</testcontainers.confluent.version>
+        <testcontainers.confluent.schema.registry.version>${testcontainers.confluent.version}</testcontainers.confluent.schema.registry.version>
+        <testcontainers.schema.registry.image>confluentinc/cp-schema-registry:${testcontainers.confluent.schema.registry.version}</testcontainers.schema.registry.image>
+        <openet.schema.registry.image>${dependencies.openet.docker.registry}/${testcontainers.schema.registry.image}</openet.schema.registry.image>
+        <testcontainers.confluent.kafka.version>${testcontainers.confluent.version}</testcontainers.confluent.kafka.version>
+        <testcontainers.kafka.image>confluentinc/cp-kafka:${testcontainers.confluent.kafka.version}</testcontainers.kafka.image>
+        <openet.kafka.image>${dependencies.openet.docker.registry}/${testcontainers.kafka.image}</openet.kafka.image>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- OSGi dependencies -->
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>osgi.core</artifactId>
+                <version>${osgi.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>osgi.annotation</artifactId>
+                <version>${osgi.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>osgi.cmpn</artifactId>
+                <version>${osgi.cmpn.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- Provider generator dependencies -->
+            <dependency>
+                <groupId>com.openet.sba.core.provider.annotations</groupId>
+                <artifactId>provider-annotations</artifactId>
+                <version>${provider.annotations.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- SBA Components API -->
+            <dependency>
+                <groupId>com.openet.sba.core.sba.components.api</groupId>
+                <artifactId>sba-components-api</artifactId>
+                <version>${sba.components.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- Flow Context API -->
+            <dependency>
+                <groupId>com.openet.sba.core.flowcontext</groupId>
+                <artifactId>flow-context-api</artifactId>
+                <version>${flow.context.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- API's delivered by the SBA core platform -->
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-simple</artifactId>
+                <version>${slf4j.api.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.modules</groupId>
+                <artifactId>logging-api</artifactId>
+                <version>${logging.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.modules</groupId>
+                <artifactId>statistics-api</artifactId>
+                <version>${statistics.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.sba.core.statistics.definitions.registration</groupId>
+                <artifactId>statistic-definitions-registration-api</artifactId>
+                <version>${statistic.definitions.registration.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.modules</groupId>
+                <artifactId>alarms-api</artifactId>
+                <version>${alarm.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.sba.core.alarm.definitions</groupId>
+                <artifactId>alarm-definitions-api</artifactId>
+                <version>${alarm.definitions.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.sba.core.alarms.provider</groupId>
+                <artifactId>sba-alarms-interface-provider-api</artifactId>
+                <version>${sba.alarms.interface.provider.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.modules.deployment.config.api</groupId>
+                <artifactId>deployment-config-api</artifactId>
+                <version>${deployment.config.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.modules.deployment.config.api</groupId>
+                <artifactId>deployment-config-labels</artifactId>
+                <version>${deployment.config.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.sba.core.application.initializer</groupId>
+                <artifactId>application-initializer-api</artifactId>
+                <version>${application.initializer.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- Drools -->
+            <dependency>
+                <groupId>org.drools</groupId>
+                <artifactId>drools-bom</artifactId>
+                <type>pom</type>
+                <version>${drools.version}</version>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Test dependencies -->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-api</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-engine</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit.vintage</groupId>
+                <artifactId>junit-vintage-engine</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-params</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-inline</artifactId>
+                <version>${mockito.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.awaitility</groupId>
+                <artifactId>awaitility</artifactId>
+                <version>${awaitutility.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-bom</artifactId>
+                <version>${jetty.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.openet.sba.vertx</groupId>
+                <artifactId>vertx-osgi-bom</artifactId>
+                <version>${vertx.osgi.bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${netty.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.glassfish.jersey</groupId>
+                <artifactId>jersey-bom</artifactId>
+                <version>${jersey.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven.enforcer.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-versions</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <rules>
+                        <requireJavaVersion>
+                            <version>${java.version}</version>
+                        </requireJavaVersion>
+                        <requireMavenVersion>
+                            <version>${minium.maven.version}</version>
+                        </requireMavenVersion>
+                    </rules>
+                    <fail>true</fail>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>${build.helper.maven.plugin.version}</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven.surefire.plugin.version}</version>
+                <configuration>
+                    <argLine>-Duser.timezone=GMT ${argLine}</argLine>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>${maven.failsafe.plugin.version}</version>
+                <configuration>
+                    <argLine>${failsafeArgLine}</argLine>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${maven.source.plugin.version}</version>
+                <configuration>
+                    <outputDirectory>${project.build.directory}</outputDirectory>
+                    <attach>true</attach>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                            <goal>test-jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <version>${maven.bundle.plugin.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <archive>
+                        <addMavenDescriptor>false</addMavenDescriptor>
+                    </archive>
+                    <manifestLocation>${project.build.directory}/META-INF</manifestLocation>
+                    <unpackBundle>true</unpackBundle>
+                    <instructions>
+                        <_include>osgi.bnd</_include>
+                        <_dsannotations>*</_dsannotations>
+                    </instructions>
+                    <unpackBundle>true</unpackBundle>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${maven.javadoc.plugin.version}</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.plugin.version}</version>
+                <configuration>
+                    <excludes>
+                        <exclude>META-INF/**</exclude>
+                        <exclude>org/drools/**/*</exclude>
+                    </excludes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>pre-unit-test</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>post-unit-test-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>report</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
+
+    <!-- Standard declaration of Openet Modules Repositories -->
+    <repositories>
+        <repository>
+            <id>openet-modules-release-repository</id>
+            <name>Openet Modules Release Repository</name>
+            <url>https://artifactory.openet.com/artifactory/modules-release</url>
+            <layout>default</layout>
+            <releases>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>openet-modules-snapshot-repository</id>
+            <name>Openet Modules Snapshot Repository</name>
+            <url>https://artifactory.openet.com/artifactory/modules-snapshot</url>
+            <layout>default</layout>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <updatePolicy>always</updatePolicy>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>openet-modules-release-repository</id>
+            <name>Openet Modules Release Repository</name>
+            <url>https://artifactory.openet.com/artifactory/modules-release</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <releases>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+        </pluginRepository>
+        <pluginRepository>
+            <id>openet-modules-snapshot-repository</id>
+            <name>Openet Modules Snapshot Local Repository</name>
+            <url>https://artifactory.openet.com/artifactory/modules-snapshot</url>
+            <snapshots>
+                <updatePolicy>always</updatePolicy>
+            </snapshots>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+        </pluginRepository>
+    </pluginRepositories>
+    <modules>
+        <module>streamer-api</module>
+        <module>streamer-provider-api</module>
+        <module>streamer-impl</module>
+        <module>streamer-provider-impl</module>
+        <module>thirdparty-bundles</module>
+        <module>package-libs</module>
+        <module>package</module>
+    </modules>
+</project>

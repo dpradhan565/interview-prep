@@ -1,0 +1,106 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "OutputTest",
+  "fields": [
+    {
+      "name": "totalSeconds",
+      "type": "int"
+    },
+    {
+      "name": "dateSubtraction1",
+      "type": "long"
+    },
+    {
+      "name": "dateSubtraction2",
+      "type": "long"
+    },
+    {
+      "name": "dateSubtraction3",
+      "type": "long"
+    },
+    {
+      "name": "dateSubtraction4",
+      "type": "long"
+    },
+    {
+      "name": "dateSubtraction5",
+      "type": "long"
+    },
+    {
+      "name": "dateSubtraction6",
+      "type": "long"
+    },
+    {
+      "name": "dateSubtraction7",
+      "type": "long"
+    },
+    {
+      "name": "subtractionTotal",
+      "type": "float"
+    },
+    {
+      "name": "purchaseTotal",
+      "type": "long"
+    },
+    {
+      "name": "contactInfo",
+      "type": {
+        "type": "record",
+        "name": "contactInfo",
+        "fields": [
+          {
+            "name": "phoneNumber",
+            "type": "string"
+          },
+          {
+            "name": "city",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "person",
+      "type": {
+        "type": "map",
+        "values": "string"
+      }
+    },
+    {
+      "name": "outputArray",
+      "type": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    {
+      "name": "dateFormat1",
+      "type": "string"
+    },
+    {
+      "name": "dateFormat2",
+      "type": "string"
+    },
+    {
+      "name": "dateFormat3",
+      "type": "string"
+    },
+    {
+      "name": "dateFormat4",
+      "type": "string"
+    },
+    {
+      "name": "dateFormat5",
+      "type": "string"
+    },
+    {
+      "name": "dateFormat6",
+      "type": "string"
+    },
+    {
+      "name": "dateFormat7",
+      "type": "string"
+    }
+  ]
+}

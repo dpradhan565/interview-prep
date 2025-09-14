@@ -1,0 +1,10 @@
+bootstrapServers: kafka:9092
+schemaRegistryUrl: http://schema-registry:8081
+inputTopics:
+    - streams-input
+outputTopic: streams-output
+appId: ngm_streamer_APP
+outputPayload: JSON
+stages: Custom
+custom:
+    script: /home/openet/hookpoint.js

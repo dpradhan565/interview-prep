@@ -1,0 +1,69 @@
+{
+	"type": "record",
+	"namespace": "my.test",
+	"name": "aggregate",
+	"fields": [
+	{
+		"name": "columnA2",
+		"type": ["null", "string"],
+		"default": null
+	},
+	{
+		"name": "columnB",
+			"type": {"type": "enum", "name": "ABC", "symbols": ["YES","NO"]}
+	},
+	{
+		"name": "columnC",
+		"type": ["null", "long"]
+	},
+	{
+		"name": "columnD",
+		"type": ["null", "int"]
+	},
+	{
+		"name": "columnE",
+		"type": ["null",  "double"]
+	},
+	{
+		"name": "columnF",
+		"type": ["null", "float"]
+	},
+	{
+		"name": "columnG",
+		"type": ["null", "boolean"]
+	},
+	{
+		"name": "columnH",
+		"type": ["null", {"type": "array", "items": "string"}],
+		"doc": ""
+	},
+	{
+		"name": "columnI",
+		"type": ["null", {"type": "map", "values": "string"}],
+		"doc": ""
+	},
+	{
+		"name": "columnJ",
+		"type": ["null",
+		{
+			"type": "record",
+			"name": "columnJ_record",
+			"fields": [
+			{
+				"name": "columnJ_1",
+				"type": ["null", "string"]
+			},
+			{
+				"name": "columnJ_2",
+				"type": ["null", "int"]
+			}
+			]
+		}
+		]
+	},
+	{
+		"name":"columnJ_1_first",
+		"type": ["null", "string"]
+	}
+	]
+}

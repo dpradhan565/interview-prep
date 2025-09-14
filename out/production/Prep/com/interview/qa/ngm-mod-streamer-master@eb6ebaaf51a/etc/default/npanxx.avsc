@@ -1,0 +1,23 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"npanxx",
+  "fields":[
+    {
+      "name":"npanxx_start",
+      "type":"long"
+    },
+    {
+      "name":"npanxx_end",
+      "type":"long"
+    },
+    {
+      "name":"marketCode",
+      "type":"string"
+    },
+    {
+      "name":"eventTime",
+      "type":"long"
+    }
+  ]
+}

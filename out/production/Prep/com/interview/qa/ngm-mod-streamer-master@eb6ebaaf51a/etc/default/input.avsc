@@ -1,0 +1,27 @@
+{
+  "type":"record",
+  "namespace":"odf_default",
+  "name":"input",
+  "fields":[
+    {
+      "name":"offerId",
+      "type":"long"
+    },
+    {
+      "name":"imsi",
+      "type":"long"
+    },
+    {
+      "name":"subscriberId",
+      "type":"long"
+    },
+    {
+      "name":"is_roaming",
+      "type":"string"
+    },
+    {
+      "name":"eventTime",
+      "type":"long"
+    }
+  ]
+}

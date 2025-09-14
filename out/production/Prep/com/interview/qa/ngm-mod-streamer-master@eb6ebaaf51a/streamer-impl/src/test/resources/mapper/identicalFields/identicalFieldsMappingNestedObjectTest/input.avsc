@@ -1,0 +1,63 @@
+{
+  "namespace": "com.avro.mapper",
+  "type": "record",
+  "name": "User",
+  "fields": [
+    {
+      "name": "first",
+      "type": "string"
+    },
+    {
+      "name": "last",
+      "type": "string"
+    },
+    {
+      "name": "age",
+      "type": "int"
+    },
+    {
+      "name": "email",
+      "type": "string"
+    },
+    {
+      "name": "communicationInformation",
+      "default": null,
+      "type": [
+        "null",
+        {
+          "fields": [
+            {
+              "default": null,
+              "name": "recipientInfo",
+              "type": [
+                "null",
+                {
+                  "items": [
+                    "null",
+                    {
+                      "fields": [
+                        {
+                          "default": null,
+                          "name": "recipient",
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        }
+                      ],
+                      "name": "ConnectDefault17",
+                      "type": "record"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ]
+            }
+          ],
+          "name": "ConnectDefault2",
+          "type": "record"
+        }
+      ]
+    }
+  ]
+}

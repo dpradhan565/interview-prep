@@ -1,0 +1,2179 @@
+{
+  "type": "record",
+  "name": "PDUSessionChargingChfRecordData",
+  "fields": [
+    {
+      "name": "recordExtensions",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "recordSequenceNumber",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "recordType",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "localRecordSequenceNumber",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "nfConsumerInformation",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "ConnectDefault4",
+          "namespace": "io.confluent.connect.avro",
+          "fields": [
+            {
+              "name": "nFIPv6Address",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            },
+            {
+              "name": "nFIPv4Address",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            },
+            {
+              "name": "nFName",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            },
+            {
+              "name": "nodeFunctionality",
+              "type": [
+                "null",
+                {
+                  "type": "string",
+                  "connect.parameters": {
+                    "io.confluent.connect.json.Enum": "",
+                    "io.confluent.connect.json.Enum.AMF": "AMF",
+                    "io.confluent.connect.json.Enum.SMF": "SMF",
+                    "io.confluent.connect.json.Enum.SMSF": "SMSF"
+                  }
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "nFPLMNID",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "ConnectDefault7",
+                  "fields": [
+                    {
+                      "name": "mnc",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "mcc",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "default": null
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "nFFqdn",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "recordOpeningTime",
+      "type": [
+        "null",
+        "double"
+      ],
+      "default": null
+    },
+    {
+      "name": "subscriberIdentifier",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "duration",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "uPFID",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "diagnostics",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "pduSessionChargingInformation",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "ConnectDefault10",
+          "namespace": "io.confluent.connect.avro",
+          "fields": [
+            {
+              "name": "pduSessionInformation",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "ConnectDefault12",
+                  "fields": [
+                    {
+                      "name": "chargingCharacteristics",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "servingCNPlmnId",
+                      "type": [
+                        "null",
+                        "ConnectDefault7"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "subscribedSessionAMBR",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault14",
+                          "fields": [
+                            {
+                              "name": "uplink",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "downlink",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "pduAddress",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault16",
+                          "fields": [
+                            {
+                              "name": "pduAddressprefixlength",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "pduIPv4Address",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "pduIPv6AddresswithPrefix",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "iPv4dynamicAddressFlag",
+                              "type": [
+                                "null",
+                                "boolean"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "iPv6dynamicPrefixFlag",
+                              "type": [
+                                "null",
+                                "boolean"
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "sscMode",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.SSC_MODE_1": "SSC_MODE_1",
+                            "io.confluent.connect.json.Enum.SSC_MODE_2": "SSC_MODE_2",
+                            "io.confluent.connect.json.Enum.SSC_MODE_3": "SSC_MODE_3"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "authorizedSessionAMBR",
+                      "type": [
+                        "null",
+                        "ConnectDefault14"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "networkSlicingInfo",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault20",
+                          "fields": [
+                            {
+                              "name": "sNSSAI",
+                              "type": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault22",
+                                  "fields": [
+                                    {
+                                      "name": "sd",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "sst",
+                                      "type": [
+                                        "null",
+                                        "long"
+                                      ],
+                                      "default": null
+                                    }
+                                  ]
+                                }
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "ratType",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.NR": "NR",
+                            "io.confluent.connect.json.Enum.EUTRA": "EUTRA",
+                            "io.confluent.connect.json.Enum.WLAN": "WLAN",
+                            "io.confluent.connect.json.Enum.VIRTUAL": "VIRTUAL"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "chargingCharacteristicsSelectionMode",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.HOME_DEFAULT": "HOME_DEFAULT",
+                            "io.confluent.connect.json.Enum.ROAMING_DEFAULT": "ROAMING_DEFAULT",
+                            "io.confluent.connect.json.Enum.VISITING_DEFAULT": "VISITING_DEFAULT"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "dnnId",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "pduType",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.IPV4": "IPV4",
+                            "io.confluent.connect.json.Enum.IPV6": "IPV6",
+                            "io.confluent.connect.json.Enum.IPV4V6": "IPV4V6",
+                            "io.confluent.connect.json.Enum.UNSTRUCTURED": "UNSTRUCTURED",
+                            "io.confluent.connect.json.Enum.ETHERNET": "ETHERNET"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "hPlmnId",
+                      "type": [
+                        "null",
+                        "ConnectDefault7"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "servingNetworkFunctionID",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault27",
+                          "fields": [
+                            {
+                              "name": "servingNetworkFunctionInformation",
+                              "type": [
+                                "null",
+                                "ConnectDefault4"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "aMFId",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "diagnostics",
+                      "type": [
+                        "null",
+                        "long"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "dnnSelectionMode",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.VERIFIED": "VERIFIED",
+                            "io.confluent.connect.json.Enum.UE_DNN_NOT_VERIFIED": "UE_DNN_NOT_VERIFIED",
+                            "io.confluent.connect.json.Enum.NW_DNN_NOT_VERIFIED": "NW_DNN_NOT_VERIFIED"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "threegppPSDataOffStatus",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.ACTIVE": "ACTIVE",
+                            "io.confluent.connect.json.Enum.INACTIVE": "INACTIVE"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "authorizedQoSInformation",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault31",
+                          "fields": [
+                            {
+                              "name": "priorityLevel",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "maxDataBurstVol",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "gbrDl",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "gbrUl",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "qnc",
+                              "type": [
+                                "null",
+                                "boolean"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "maxbrDl",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "maxbrUl",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "fiveqi",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "arp",
+                              "type": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault33",
+                                  "fields": [
+                                    {
+                                      "name": "priorityLevel",
+                                      "type": [
+                                        "null",
+                                        "long"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "preemptCap",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "string",
+                                          "connect.parameters": {
+                                            "io.confluent.connect.json.Enum": "",
+                                            "io.confluent.connect.json.Enum.NOT_PREEMPT": "NOT_PREEMPT",
+                                            "io.confluent.connect.json.Enum.MAY_PREEMPT": "MAY_PREEMPT"
+                                          }
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "preemptVuln",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "string",
+                                          "connect.parameters": {
+                                            "io.confluent.connect.json.Enum": "",
+                                            "io.confluent.connect.json.Enum.NOT_PREEMPTABLE": "NOT_PREEMPTABLE",
+                                            "io.confluent.connect.json.Enum.PREEMPTABLE": "PREEMPTABLE"
+                                          }
+                                        }
+                                      ],
+                                      "default": null
+                                    }
+                                  ]
+                                }
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "averWindow",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            }
+                          ],
+                          "connect.parameters": {
+                            ".names": "fiveqi=5qi"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "startTime",
+                      "type": [
+                        "null",
+                        "double"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "stopTime",
+                      "type": [
+                        "null",
+                        "double"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "sessionStopIndicator",
+                      "type": [
+                        "null",
+                        "boolean"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "pduSessionID",
+                      "type": [
+                        "null",
+                        "long"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "subscribedQoSInformation",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault37",
+                          "fields": [
+                            {
+                              "name": "priorityLevel",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "fiveqi",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "arp",
+                              "type": [
+                                "null",
+                                "ConnectDefault33"
+                              ],
+                              "default": null
+                            }
+                          ],
+                          "connect.parameters": {
+                            ".names": "fiveqi=5qi"
+                          }
+                        }
+                      ],
+                      "default": null
+                    }
+                  ],
+                  "connect.parameters": {
+                    ".names": "threegppPSDataOffStatus=3gppPSDataOffStatus"
+                  }
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "presenceReportingAreaInformation",
+              "type": [
+                "null",
+                {
+                  "type": "map",
+                  "values": [
+                    "null",
+                    {
+                      "type": "record",
+                      "name": "ConnectDefault40",
+                      "fields": [
+                        {
+                          "name": "ecgiList",
+                          "type": [
+                            "null",
+                            {
+                              "type": "array",
+                              "items": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault43",
+                                  "fields": [
+                                    {
+                                      "name": "eutraCellId",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "plmnId",
+                                      "type": [
+                                        "null",
+                                        "ConnectDefault7"
+                                      ],
+                                      "default": null
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "globalRanNodeIdList",
+                          "type": [
+                            "null",
+                            {
+                              "type": "array",
+                              "items": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault46",
+                                  "fields": [
+                                    {
+                                      "name": "gNbId",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "record",
+                                          "name": "ConnectDefault48",
+                                          "fields": [
+                                            {
+                                              "name": "bitLength",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "gNBValue",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "plmnId",
+                                      "type": [
+                                        "null",
+                                        "ConnectDefault7"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "n3IwfId",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "ngeNbId",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "presenceState",
+                          "type": [
+                            "null",
+                            {
+                              "type": "string",
+                              "connect.parameters": {
+                                "io.confluent.connect.json.Enum": "",
+                                "io.confluent.connect.json.Enum.IN_AREA": "IN_AREA",
+                                "io.confluent.connect.json.Enum.OUT_OF_AREA": "OUT_OF_AREA",
+                                "io.confluent.connect.json.Enum.UNKNOWN": "UNKNOWN",
+                                "io.confluent.connect.json.Enum.INACTIVE": "INACTIVE"
+                              }
+                            }
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "praId",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "trackingAreaList",
+                          "type": [
+                            "null",
+                            {
+                              "type": "array",
+                              "items": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault52",
+                                  "fields": [
+                                    {
+                                      "name": "tac",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "plmnId",
+                                      "type": [
+                                        "null",
+                                        "ConnectDefault7"
+                                      ],
+                                      "default": null
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "ncgiList",
+                          "type": [
+                            "null",
+                            {
+                              "type": "array",
+                              "items": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault55",
+                                  "fields": [
+                                    {
+                                      "name": "plmnId",
+                                      "type": [
+                                        "null",
+                                        "ConnectDefault7"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "nrCellId",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "default": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "chargingId",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            },
+            {
+              "name": "userInformation",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "ConnectDefault57",
+                  "fields": [
+                    {
+                      "name": "roamerInOut",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.IN_BOUND": "IN_BOUND",
+                            "io.confluent.connect.json.Enum.OUT_BOUND": "OUT_BOUND"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "unauthenticatedFlag",
+                      "type": [
+                        "null",
+                        "boolean"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "servedGPSI",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "servedPEI",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "default": null
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "uetimeZone",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            },
+            {
+              "name": "rANSecondaryRATUsageReport",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "ConnectDefault60",
+                  "fields": [
+                    {
+                      "name": "qosFlowsUsageReports",
+                      "type": [
+                        "null",
+                        {
+                          "type": "array",
+                          "items": [
+                            "null",
+                            {
+                              "type": "record",
+                              "name": "ConnectDefault63",
+                              "fields": [
+                                {
+                                  "name": "downlinkVolume",
+                                  "type": [
+                                    "null",
+                                    "long"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "qFI",
+                                  "type": [
+                                    "null",
+                                    "long"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "uplinkVolume",
+                                  "type": [
+                                    "null",
+                                    "long"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "endTimestamp",
+                                  "type": [
+                                    "null",
+                                    "double"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "startTimestamp",
+                                  "type": [
+                                    "null",
+                                    "double"
+                                  ],
+                                  "default": null
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "rANSecondaryRATType",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.NR": "NR",
+                            "io.confluent.connect.json.Enum.EUTRA": "EUTRA",
+                            "io.confluent.connect.json.Enum.WLAN": "WLAN",
+                            "io.confluent.connect.json.Enum.VIRTUAL": "VIRTUAL"
+                          }
+                        }
+                      ],
+                      "default": null
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "userLocationTime",
+              "type": [
+                "null",
+                "double"
+              ],
+              "default": null
+            },
+            {
+              "name": "userLocationinfo",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "ConnectDefault65",
+                  "fields": [
+                    {
+                      "name": "eutraLocation",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault67",
+                          "fields": [
+                            {
+                              "name": "geographicalInformation",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "globalNgenbId",
+                              "type": [
+                                "null",
+                                "ConnectDefault46"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ageOfLocationInformation",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "tai",
+                              "type": [
+                                "null",
+                                "ConnectDefault52"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ueLocationTimestamp",
+                              "type": [
+                                "null",
+                                "double"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "geodeticInformation",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ecgi",
+                              "type": [
+                                "null",
+                                "ConnectDefault43"
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "nrLocation",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault69",
+                          "fields": [
+                            {
+                              "name": "geographicalInformation",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "globalGnbId",
+                              "type": [
+                                "null",
+                                "ConnectDefault46"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ageOfLocationInformation",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ncgi",
+                              "type": [
+                                "null",
+                                "ConnectDefault55"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "tai",
+                              "type": [
+                                "null",
+                                "ConnectDefault52"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ueLocationTimestamp",
+                              "type": [
+                                "null",
+                                "double"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "geodeticInformation",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "n3gaLocation",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault71",
+                          "fields": [
+                            {
+                              "name": "ueIpv4Addr",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "n3gppTai",
+                              "type": [
+                                "null",
+                                "ConnectDefault52"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "ueIpv6Addr",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "n3IwfId",
+                              "type": [
+                                "null",
+                                "string"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "portNumber",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "unitCountInactivityTimer",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "causeForRecordClosing",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    },
+    {
+      "name": "multipleUnitUsage",
+      "type": [
+        "null",
+        {
+          "type": "array",
+          "items": [
+            "null",
+            {
+              "type": "record",
+              "name": "ConnectDefault74",
+              "namespace": "io.confluent.connect.avro",
+              "fields": [
+                {
+                  "name": "uPFID",
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "default": null
+                },
+                {
+                  "name": "ratingGroup",
+                  "type": [
+                    "null",
+                    "long"
+                  ],
+                  "default": null
+                },
+                {
+                  "name": "usedUnitContainer",
+                  "type": [
+                    "null",
+                    {
+                      "type": "array",
+                      "items": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "ConnectDefault77",
+                          "fields": [
+                            {
+                              "name": "totalVolume",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "eventTimeStamps",
+                              "type": [
+                                "null",
+                                "double"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "downlinkVolume",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "quotaManagementIndicator",
+                              "type": [
+                                "null",
+                                {
+                                  "type": "string",
+                                  "connect.parameters": {
+                                    "io.confluent.connect.json.Enum": "",
+                                    "io.confluent.connect.json.Enum.ONLINE_CHARGING": "ONLINE_CHARGING",
+                                    "io.confluent.connect.json.Enum.OFFLINE_CHARGING": "OFFLINE_CHARGING"
+                                  }
+                                }
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "serviceSpecificUnits",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "uplinkVolume",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "time",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "serviceId",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "triggers",
+                              "type": [
+                                "null",
+                                {
+                                  "type": "array",
+                                  "items": [
+                                    "null",
+                                    {
+                                      "type": "record",
+                                      "name": "ConnectDefault81",
+                                      "fields": [
+                                        {
+                                          "name": "timeLimit",
+                                          "type": [
+                                            "null",
+                                            "long"
+                                          ],
+                                          "default": null
+                                        },
+                                        {
+                                          "name": "volumeLimit64",
+                                          "type": [
+                                            "null",
+                                            "long"
+                                          ],
+                                          "default": null
+                                        },
+                                        {
+                                          "name": "maxNumberOfccc",
+                                          "type": [
+                                            "null",
+                                            "long"
+                                          ],
+                                          "default": null
+                                        },
+                                        {
+                                          "name": "volumeLimit",
+                                          "type": [
+                                            "null",
+                                            "long"
+                                          ],
+                                          "default": null
+                                        },
+                                        {
+                                          "name": "triggerType",
+                                          "type": [
+                                            "null",
+                                            "string",
+                                            "int"
+                                          ],
+                                          "default": null
+                                        },
+                                        {
+                                          "name": "triggerCategory",
+                                          "type": [
+                                            "null",
+                                            "string",
+                                            "int"
+                                          ],
+                                          "default": null
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "triggerTimestamp",
+                              "type": [
+                                "null",
+                                "double"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "localSequenceNumber",
+                              "type": [
+                                "null",
+                                "long"
+                              ],
+                              "default": null
+                            },
+                            {
+                              "name": "pDUContainerInformation",
+                              "type": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "ConnectDefault85",
+                                  "fields": [
+                                    {
+                                      "name": "applicationserviceProviderIdentity",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "chargingRuleBaseName",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "rATType",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "string",
+                                          "connect.parameters": {
+                                            "io.confluent.connect.json.Enum": "",
+                                            "io.confluent.connect.json.Enum.NR": "NR",
+                                            "io.confluent.connect.json.Enum.EUTRA": "EUTRA",
+                                            "io.confluent.connect.json.Enum.WLAN": "WLAN",
+                                            "io.confluent.connect.json.Enum.VIRTUAL": "VIRTUAL"
+                                          }
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "uetimeZone",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "userLocationInformation",
+                                      "type": [
+                                        "null",
+                                        "ConnectDefault65"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "timeofLastUsage",
+                                      "type": [
+                                        "null",
+                                        "double"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "servingNodeID",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "array",
+                                          "items": [
+                                            "null",
+                                            "ConnectDefault27"
+                                          ]
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "presenceReportingAreaInformation",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "map",
+                                          "values": [
+                                            "null",
+                                            "ConnectDefault40"
+                                          ]
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "threegppPSDataOffStatus",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "string",
+                                          "connect.parameters": {
+                                            "io.confluent.connect.json.Enum": "",
+                                            "io.confluent.connect.json.Enum.ACTIVE": "ACTIVE",
+                                            "io.confluent.connect.json.Enum.INACTIVE": "INACTIVE"
+                                          }
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "sponsorIdentity",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "timeofFirstUsage",
+                                      "type": [
+                                        "null",
+                                        "double"
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "qoSInformation",
+                                      "type": [
+                                        "null",
+                                        {
+                                          "type": "record",
+                                          "name": "ConnectDefault88",
+                                          "fields": [
+                                            {
+                                              "name": "defQosFlowIndication",
+                                              "type": [
+                                                "null",
+                                                "boolean"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "sharingKeyUl",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "maxPacketLossRateDl",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "gbrDl",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "maxDataBurstVol",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "qnc",
+                                              "type": [
+                                                "null",
+                                                "boolean"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "maxbrDl",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "fiveqi",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "reflectiveQos",
+                                              "type": [
+                                                "null",
+                                                "boolean"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "priorityLevel",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "sharingKeyDl",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "maxPacketLossRateUl",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "gbrUl",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "qosId",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "maxbrUl",
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "arp",
+                                              "type": [
+                                                "null",
+                                                "ConnectDefault33"
+                                              ],
+                                              "default": null
+                                            },
+                                            {
+                                              "name": "averWindow",
+                                              "type": [
+                                                "null",
+                                                "long"
+                                              ],
+                                              "default": null
+                                            }
+                                          ],
+                                          "connect.parameters": {
+                                            ".names": "fiveqi=5qi"
+                                          }
+                                        }
+                                      ],
+                                      "default": null
+                                    },
+                                    {
+                                      "name": "aFCorrelationInformation",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ],
+                                      "default": null
+                                    }
+                                  ],
+                                  "connect.parameters": {
+                                    ".names": "threegppPSDataOffStatus=3gppPSDataOffStatus"
+                                  }
+                                }
+                              ],
+                              "default": null
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "default": null
+                },
+                {
+                  "name": "requestedUnit",
+                  "type": [
+                    "null",
+                    {
+                      "type": "record",
+                      "name": "ConnectDefault90",
+                      "fields": [
+                        {
+                          "name": "totalVolume",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "downlinkVolume",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "serviceSpecificUnits",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "uplinkVolume",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "time",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        }
+                      ]
+                    }
+                  ],
+                  "default": null
+                },
+                {
+                  "name": "vendorSpecific_007898",
+                  "type": [
+                    "null",
+                    {
+                      "type": "record",
+                      "name": "ConnectDefault92",
+                      "fields": [
+                        {
+                          "name": "serviceIdentifiers",
+                          "type": [
+                            "null",
+                            {
+                              "type": "array",
+                              "items": [
+                                "null",
+                                "long"
+                              ]
+                            }
+                          ],
+                          "default": null
+                        }
+                      ]
+                    }
+                  ],
+                  "default": null
+                }
+              ],
+              "connect.parameters": {
+                ".names": "vendorSpecific_007898=vendorSpecific-007898"
+              }
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "roamingQBCInformation",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "ConnectDefault95",
+          "namespace": "io.confluent.connect.avro",
+          "fields": [
+            {
+              "name": "uPFID",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            },
+            {
+              "name": "roamingChargingProfile",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "ConnectDefault97",
+                  "fields": [
+                    {
+                      "name": "partialRecordMethod",
+                      "type": [
+                        "null",
+                        {
+                          "type": "string",
+                          "connect.parameters": {
+                            "io.confluent.connect.json.Enum": "",
+                            "io.confluent.connect.json.Enum.DEFAULT": "DEFAULT",
+                            "io.confluent.connect.json.Enum.INDIVIDUAL": "INDIVIDUAL"
+                          }
+                        }
+                      ],
+                      "default": null
+                    },
+                    {
+                      "name": "triggers",
+                      "type": [
+                        "null",
+                        {
+                          "type": "array",
+                          "items": [
+                            "null",
+                            "ConnectDefault81"
+                          ]
+                        }
+                      ],
+                      "default": null
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "multipleQFIcontainer",
+              "type": [
+                "null",
+                {
+                  "type": "array",
+                  "items": [
+                    "null",
+                    {
+                      "type": "record",
+                      "name": "ConnectDefault101",
+                      "fields": [
+                        {
+                          "name": "totalVolume",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "uplinkVolume",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "time",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "qFIContainerInformation",
+                          "type": [
+                            "null",
+                            {
+                              "type": "record",
+                              "name": "ConnectDefault103",
+                              "fields": [
+                                {
+                                  "name": "userLocationInformation",
+                                  "type": [
+                                    "null",
+                                    "ConnectDefault65"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "servingNetworkFunctionID",
+                                  "type": [
+                                    "null",
+                                    {
+                                      "type": "array",
+                                      "items": [
+                                        "null",
+                                        "ConnectDefault27"
+                                      ]
+                                    }
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "timeofLastUsage",
+                                  "type": [
+                                    "null",
+                                    "double"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "presenceReportingAreaInformation",
+                                  "type": [
+                                    "null",
+                                    {
+                                      "type": "map",
+                                      "values": [
+                                        "null",
+                                        "ConnectDefault40"
+                                      ]
+                                    }
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "threegppPSDataOffStatus",
+                                  "type": [
+                                    "null",
+                                    {
+                                      "type": "string",
+                                      "connect.parameters": {
+                                        "io.confluent.connect.json.Enum": "",
+                                        "io.confluent.connect.json.Enum.ACTIVE": "ACTIVE",
+                                        "io.confluent.connect.json.Enum.INACTIVE": "INACTIVE"
+                                      }
+                                    }
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "qFI",
+                                  "type": [
+                                    "null",
+                                    "long"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "rATType",
+                                  "type": [
+                                    "null",
+                                    {
+                                      "type": "string",
+                                      "connect.parameters": {
+                                        "io.confluent.connect.json.Enum": "",
+                                        "io.confluent.connect.json.Enum.NR": "NR",
+                                        "io.confluent.connect.json.Enum.EUTRA": "EUTRA",
+                                        "io.confluent.connect.json.Enum.WLAN": "WLAN",
+                                        "io.confluent.connect.json.Enum.VIRTUAL": "VIRTUAL"
+                                      }
+                                    }
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "uetimeZone",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "timeofFirstUsage",
+                                  "type": [
+                                    "null",
+                                    "double"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "qoSInformation",
+                                  "type": [
+                                    "null",
+                                    "ConnectDefault88"
+                                  ],
+                                  "default": null
+                                },
+                                {
+                                  "name": "reportTime",
+                                  "type": [
+                                    "null",
+                                    "double"
+                                  ],
+                                  "default": null
+                                }
+                              ],
+                              "connect.parameters": {
+                                ".names": "threegppPSDataOffStatus=3gppPSDataOffStatus"
+                              }
+                            }
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "triggers",
+                          "type": [
+                            "null",
+                            {
+                              "type": "array",
+                              "items": [
+                                "null",
+                                "ConnectDefault81"
+                              ]
+                            }
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "triggerTimestamp",
+                          "type": [
+                            "null",
+                            "double"
+                          ],
+                          "default": null
+                        },
+                        {
+                          "name": "localSequenceNumber",
+                          "type": [
+                            "null",
+                            "long"
+                          ],
+                          "default": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            }
+          ]
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "recordingNetworkFunctionId",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    }
+  ],
+  "connect.name": "PDUSessionChargingChfRecordData"
+}

@@ -1,0 +1,5 @@
+1. Explain Working of jwt
+2. How each service validates jwt token
+3. How cascading failure is overcomed/avoided
+5. Working of spring security
+6. Saga Pattern
